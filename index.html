@@ -15,6 +15,7 @@
 <meta name="claude:search" content="ウクレレのコード譜を自分で書いて保存できるノートアプリ。歌詞の文字をタップしてコードを置き、ウクレレのコード表（押さえ方の図）を見ながら演奏モードで大きく表示・自動スクロールできる。YouTube動画をページ内で再生し、ゆっくり再生やくり返し（A-Bループ）で練習できる。行ごとに動画の時間を記録してタップで頭出しできる。子ども向けのやさしい見た目。ChordProやコード譜エディタに近い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDGothic:wght@400;700&display=block" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fffaf0,#14212b);--ink:light-dark(#1d2a33,#f3efe6);--soft:light-dark(#5d6b74,#a9b6bf);
@@ -130,6 +131,19 @@ body.novid .pl{position:static}
 @media(max-width:700px){h1{font-size:24px;margin:0 0 8px}header{padding-top:10px;padding-bottom:12px}}
 .cphint{font-size:13px;color:var(--soft);margin:4px 0 0}
 .addlab{margin:0;font-size:15px;color:var(--soft)}
+.mono{font-family:"BIZ UDGothic","Osaka-Mono","MS Gothic",monospace!important;letter-spacing:0!important;font-size:20px!important}
+.two{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 8px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:8px 10px}
+.two label{font-size:13px;color:var(--soft);font-weight:800}
+.two input{width:100%;min-height:44px;border:0;border-bottom:1px dashed var(--line);background:transparent;padding:0 4px;outline-offset:0}
+.two input.cl{color:var(--wood);font-weight:700!important}
+.two input.fl{animation:fl .6s}
+@keyframes fl{from{background:var(--sel)}to{background:transparent}}
+@media(prefers-reduced-motion:reduce){.two input.fl{animation:none}}
+.two.ed{margin-top:6px}
+.comp{display:flex;flex-direction:column;gap:8px}
+.row.l{justify-content:flex-start}
+.bulkbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--soft)}
+.bulkbox textarea{width:100%;min-height:150px;border-radius:12px;border:2px dashed var(--line);background:var(--card);padding:10px;margin:6px 0}
 .tip{font-size:13px;color:var(--soft);margin:8px 0 0}
 .sample{display:inline-block;font-size:13px;background:var(--sel);padding:2px 10px;border-radius:99px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
@@ -274,9 +288,19 @@ body.play .pctl{display:flex}
 <div class="used" id="used" aria-label="この曲で使うコード"></div>
 <div class="lines" id="lines"></div>
 <div class="add">
-<p class="addlab">かしを書いてね（1行ずつ）。コードがかわるところで 下のコードボタンをおすと、[C] のように いっしょに入るよ。</p>
-<textarea id="bulk" placeholder="れい：[C]あおいうみに　[Am]かぜがふく" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="addLines">かしを入れる</button><button class="btn" id="addBlank">コードだけの行を入れる</button></div>
+<div class="comp">
+<p class="addlab">① 下の「かし」に歌詞を書く　② コードがかわる文字のところで、下のコードボタンをおす<br>→ 上の「コード」の段の、その文字の真上にコードが入るよ</p>
+<div class="two">
+<label for="cmpC">コード</label><input id="cmpC" class="mono cl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="コードの段">
+<label for="cmpL">かし</label><input id="cmpL" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="かしの段" placeholder="ここに歌詞を書いてね">
+</div>
+<div class="row l"><button class="btn pri" id="cmpAdd">この行を入れる ⏎</button><button class="btn" id="addBlank">空の行を入れる</button></div>
+</div>
+<details class="bulkbox"><summary>まとめて書く・はりつける</summary>
+<p class="addlab">上にコード・下にかし の2行セットで、何行でも書けるよ。[C]あおい… の書き方でもOK。</p>
+<textarea id="bulk" class="mono" placeholder="C           Am&#10;あおいうみに　かぜがふく" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<button class="btn pri" id="addLines">ぜんぶ入れる</button>
+</details>
 </div>
 </div>
 </main>
@@ -448,7 +472,7 @@ function render(){
       const on=sel&&sel.l===li&&sel.i===i;
       cells+=`<button class="c${ch===undefined?" ph":""}${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
     }
-    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<input id="lnEdit" value="${esc(toCP(l))}" aria-label="かしとコードをなおす" autocomplete="off" autocapitalize="off" spellcheck="false"><p class="cphint">コードは [C] のように書くよ。下のコードボタンをおすと、カーソルのところに入るよ</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
+    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<div class="two ed"><label for="lnChord">コード</label><input id="lnChord" class="mono cl" value="${esc(toTwo(l).c)}" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="lnEdit">かし</label><input id="lnEdit" class="mono" value="${esc(l.t)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="cphint">かしの文字のところで コードボタンをおすと、真上に入るよ。コードの段は 直接書いてもOK</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
   }).join("");
   if(editLine>=0){const e=$("lnEdit");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
   renderPal();$("undoBtn").disabled=!hist.length;
@@ -517,14 +541,49 @@ function remap(o,n,c){
   return out;
 }
 function commitEdit(){
-  const e=$("lnEdit");if(editLine<0||!e)return;
-  const l=cur.lines[editLine];if(l&&e.value!==toCP(l)){snapshot();const r=hasTok(e.value)?parseCP(e.value):{t:e.value,c:remap(l.t,e.value,l.c)};l.t=r.t;l.c=r.c;changed()}
+  const e=$("lnEdit"),ec=$("lnChord");if(editLine<0||!e)return;
+  const l=cur.lines[editLine],tw=toTwo(l);
+  if(l&&(e.value!==l.t||ec.value.trimEnd()!==tw.c.trimEnd())){snapshot();const r=hasTok(e.value)?parseCP(e.value):fromTwo(ec.value,e.value);l.t=r.t;l.c=r.c;changed()}
   editLine=-1;
 }
-$("lines").addEventListener("keydown",e=>{if(e.target.id==="lnEdit"&&e.key==="Enter"&&!e.isComposing){commitEdit();render()}});
+$("lines").addEventListener("keydown",e=>{if((e.target.id==="lnEdit"||e.target.id==="lnChord")&&e.key==="Enter"&&!e.isComposing){commitEdit();render()}});
 let lastEd=null,cSheetFromEd=false;
-function edActive(){const a=document.activeElement;return a&&(a.id==="lnEdit"||a.id==="bulk")?a:null}
-document.addEventListener("focusin",e=>{if(e.target.id==="lnEdit"||e.target.id==="bulk")lastEd=e.target.id});
+const EDS=["lnEdit","lnChord","bulk","cmpC","cmpL"],PAIR={lnEdit:"lnChord",cmpL:"cmpC"};
+function edActive(){const a=document.activeElement;return a&&EDS.includes(a.id)?a:null}
+document.addEventListener("focusin",e=>{if(EDS.includes(e.target.id))lastEd=e.target.id});
+const WIDE=/[ᄀ-ᅟ⺀-〾぀-꓏가-힣豈-﫿︰-﹏＀-｠￠-￦　]/;
+const cw=ch=>WIDE.test(ch)?2:1;
+function colOf(str,idx){let c=0;const a=[...str];for(let i=0;i<idx&&i<a.length;i++)c+=cw(a[i]);if(idx>a.length)c+=(idx-a.length)*2;return c}
+function idxAt(str,col){let c=0;const a=[...str];for(let i=0;i<a.length;i++){const w=cw(a[i]);if(col<c+w)return i;c+=w}return a.length+Math.floor((col-c)/2)}
+function normCL(v){return v.replace(/　/g,"  ").replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xFEE0)).replace(/[|｜]/g," ")}
+function fromTwo(cl,ll){
+  cl=normCL(cl||"");const c={};let m;const re=/\S+/g;
+  while((m=re.exec(cl))){const name=normCh(m[0]);if(!name||name==="/")continue;let i=idxAt(ll,m.index);while(c[i]!=null)i++;c[i]=name}
+  return{t:ll,c};
+}
+function toTwo(l){
+  let o="";Object.keys(l.c).map(Number).sort((a,b)=>a-b).forEach(i=>{let col=colOf(l.t,i);if(o.length&&col<=o.length)col=o.length+1;o=o.padEnd(col)+l.c[i]});
+  return{c:o};
+}
+function placeAtCol(inp,col,name){
+  let v=normCL(inp.value);v=v.padEnd(col);
+  if(col>0&&v[col-1]&&v[col-1]!==" "){v=v.slice(0,col)+" "+v.slice(col);col++}
+  const seg=v.slice(col,col+name.length+1);
+  if(/^ *$/.test(seg))v=v.slice(0,col)+name+v.slice(col+name.length);else v=v.slice(0,col)+name+" "+v.slice(col);
+  inp.value=v;return col+name.length;
+}
+function padChord(ci,li){const w=colOf(li.value,[...li.value].length)+4;let v=normCL(ci.value);if(v.length<w)v=v.padEnd(w);if(v!==ci.value)ci.value=v}
+function syncScroll(a,b){if(a&&b)b.scrollLeft=a.scrollLeft}
+document.addEventListener("input",e=>{const id=e.target.id;if(PAIR[id])padChord($(PAIR[id]),e.target)});
+document.addEventListener("focusin",e=>{const id=e.target.id;if(id==="cmpC"||id==="lnChord"){const li=$(id==="cmpC"?"cmpL":"lnEdit");padChord(e.target,li)}});
+for(const ev of ["scroll","keyup","click","input"])document.addEventListener(ev,e=>{const id=e.target&&e.target.id;if(!id)return;
+  if(id==="cmpL")syncScroll($("cmpL"),$("cmpC"));else if(id==="cmpC")syncScroll($("cmpC"),$("cmpL"));else if(id==="lnEdit")syncScroll($("lnEdit"),$("lnChord"));else if(id==="lnChord")syncScroll($("lnChord"),$("lnEdit"))},true);
+function chordInto(ed,name){
+  if(PAIR[ed.id]){const ci=$(PAIR[ed.id]);const k=[...ed.value.slice(0,ed.selectionStart??ed.value.length)].length;placeAtCol(ci,colOf(ed.value,k),name);padChord(ci,ed);syncScroll(ed,ci);flash(ci);ed.focus();return}
+  if(ed.id==="cmpC"||ed.id==="lnChord"){const p=ed.dataset.sel!=null?+ed.dataset.sel:(ed.selectionStart??ed.value.length);delete ed.dataset.sel;const q=placeAtCol(ed,p,name);ed.focus();ed.setSelectionRange(q,q);return}
+  insertChord(ed,name);
+}
+function flash(el){el.classList.remove("fl");void el.offsetWidth;el.classList.add("fl")}
 function insertChord(el,c){
   const s0=el.dataset.sel!=null?+el.dataset.sel:(el.selectionStart??el.value.length);delete el.dataset.sel;
   const e0=Math.max(s0,el.selectionEnd??s0),tok="["+c+"]";
@@ -534,7 +593,7 @@ $("pal").addEventListener("pointerdown",e=>{const b=e.target.closest("button");i
 $("pal").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const ed=edActive();
-  if(ed&&b.dataset.c){choose(b.dataset.c);insertChord(ed,b.dataset.c);return}
+  if(ed&&b.dataset.c){choose(b.dataset.c);chordInto(ed,b.dataset.c);return}
   if(b.id==="otherOk"){cSheetFromEd=!!ed;if(ed)ed.dataset.sel=ed.selectionStart??ed.value.length;openChord(chosen&&!PAL.includes(chosen)?chosen:"");return}
   if("c" in b.dataset)choose(b.dataset.c);
 });
@@ -549,7 +608,24 @@ $("newBtn").addEventListener("click",()=>{commitEdit();let nn="新しい曲",k=2
 $("undoBtn").addEventListener("click",()=>{if(!hist.length)return;const p=JSON.parse(hist.pop());const wasId=cur.id;cur=p;if(cur.sample){cur.sample=false;cur.id=wasId}cur.updated=Date.now();songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;render();renderSel()});
 function tr(n){snapshot();cur.lines.forEach(l=>{for(const k in l.c)l.c[k]=transpose(l.c[k],n)});chosen=transpose(chosen,n);changed();render();toast("キーを "+(n>0?"上げ":"下げ")+"たよ")}
 $("tUp").addEventListener("click",()=>tr(1));$("tDown").addEventListener("click",()=>tr(-1));
-$("addLines").addEventListener("click",()=>{const v=$("bulk").value.split(/\r?\n/).map(s=>s.trimEnd()).filter(s=>s.trim());if(!v.length){$("bulk").focus();return}snapshot();if(cur.lines.length===1&&!cur.lines[0].t&&!Object.keys(cur.lines[0].c).length)cur.lines=[];v.forEach(t=>cur.lines.push(parseCP(t)));$("bulk").value="";changed();render();toast(v.length+" 行 入れたよ")});
+function addComposed(){
+  const L=$("cmpL").value,C=$("cmpC").value;if(!L.trim()&&!C.trim()){$("cmpL").focus();return}
+  snapshot();if(cur.lines.length===1&&!cur.lines[0].t&&!Object.keys(cur.lines[0].c).length)cur.lines=[];
+  cur.lines.push(hasTok(L)?parseCP(L):fromTwo(C,L));$("cmpL").value="";$("cmpC").value="";changed();render();
+  const last=document.querySelector(".ln:last-child");if(last)last.scrollIntoView({block:"nearest"});$("cmpL").focus();toast("1行 入れたよ");
+}
+$("cmpAdd").addEventListener("click",addComposed);
+for(const id of ["cmpL","cmpC"])$(id).addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.isComposing){e.preventDefault();addComposed()}});
+function isChordLine(x){const t=normCL(x).trim();if(!t)return false;return t.split(/\s+/).every(w=>w==="/"||/^(N\.?C\.?|[A-G][#b♯♭]?[0-9A-Za-z#b+\-°△()]*(\/[A-G][#b]?)?)$/.test(w))}
+function parseBulk(text){
+  const L=text.split(/\r?\n/).map(x=>x.replace(/\s+$/,"")),out=[];
+  for(let i=0;i<L.length;i++){const x=L[i];if(!x.trim())continue;
+    if(hasTok(x)){out.push(parseCP(x));continue}
+    if(isChordLine(x)){const nx=L[i+1];if(nx!=null&&nx.trim()&&!isChordLine(nx)&&!hasTok(nx)){out.push(fromTwo(x,nx));i++}else out.push(fromTwo(x,""));continue}
+    out.push({t:x,c:{}})}
+  return out;
+}
+$("addLines").addEventListener("click",()=>{const v=parseBulk($("bulk").value);if(!v.length){$("bulk").focus();return}snapshot();if(cur.lines.length===1&&!cur.lines[0].t&&!Object.keys(cur.lines[0].c).length)cur.lines=[];parseBulk($("bulk").value).forEach(x=>cur.lines.push(x));$("bulk").value="";changed();render();toast(v.length+" 行 入れたよ")});
 $("addBlank").addEventListener("click",()=>{snapshot();cur.lines.push({t:"",c:{}});changed();render()});
 $("delBtn").addEventListener("click",()=>{
   const b=$("delBtn");
@@ -810,7 +886,7 @@ $("cUse").addEventListener("click",()=>{
   let n=cNameNow().replace(/^([a-g])/,x=>x.toUpperCase());if(!n)return;
   if(!PAL.includes(n)&&!MYCH.includes(n)){MYCH.push(n);saveMine()}
   $("cSheet").hidden=true;choose(n);
-  const ed=cSheetFromEd&&lastEd&&$(lastEd);cSheetFromEd=false;if(ed){insertChord(ed,n);return}
+  const ed=cSheetFromEd&&lastEd&&$(lastEd);cSheetFromEd=false;if(ed){ed.focus();if(ed.dataset.sel!=null&&PAIR[ed.id]){const k=+ed.dataset.sel;delete ed.dataset.sel;ed.setSelectionRange(k,k)}chordInto(ed,n);return}
   toast("「"+n+"」をえらんだよ。かしの文字をタップしてね");
 });
 $("used").addEventListener("click",e=>{const f=e.target.closest("figure[data-c]");if(f&&!play)openChord(f.dataset.c)});
@@ -838,6 +914,7 @@ if(window.visualViewport){const vv=window.visualViewport;const fit=()=>{const of
 document.addEventListener("focusin",()=>renderPal());document.addEventListener("focusout",()=>setTimeout(renderPal,50));
 
 // start
+try{document.fonts&&document.fonts.load('20px "BIZ UDGothic"',"あA")}catch(e){}
 loadLocal();setTimeout(showNotice,800);
 {const l=list();l.length?open(l[0].id):open("sample")}
 
