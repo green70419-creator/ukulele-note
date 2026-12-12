@@ -39,6 +39,26 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .yt{display:flex;gap:8px;align-items:end}
 .yt>div{flex:1}
 .yt a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#e62117;color:#fff;font-weight:800;text-decoration:none;white-space:nowrap}
+.ytb{display:flex;flex-wrap:wrap;gap:8px}
+.ytb .btn{display:inline-flex;align-items:center;text-decoration:none;font-size:15px}
+#ytLink{background:#e62117;color:#fff}
+.sheet{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 12px 12px}
+.sbox{background:var(--bg);color:var(--ink);border-radius:16px;width:min(720px,100%);max-height:100%;overflow:auto;padding:14px 16px 18px}
+.shd{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.shd h2{margin:0;font-size:22px}
+.sq{display:flex;gap:8px;margin:12px 0}
+.sq input{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:17px}
+.sres{display:flex;flex-direction:column;gap:8px}
+.sres button{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px}
+.sres img{width:140px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0002}
+.sres b{display:block;font-size:16px;line-height:1.35}
+.sres small{color:var(--soft);font-size:13px}
+.sres p{margin:6px 0;color:var(--soft)}
+.keybox{margin-top:16px;font-size:14px;color:var(--soft)}
+.keybox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800}
+.keybox code{overflow-wrap:anywhere}
+.pl .vw p a{color:#fff;font-weight:800}
+@media(max-width:520px){.sres button{grid-template-columns:110px minmax(0,1fr)}.sres img{width:110px}}
 .tip{font-size:13px;color:var(--soft);margin:8px 0 0}
 .sample{display:inline-block;font-size:13px;background:var(--sel);padding:2px 10px;border-radius:99px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
@@ -144,7 +164,8 @@ body.play .pctl{display:flex}
 <div class="meta">
 <div><label for="fTitle">曲名</label><input id="fTitle" autocomplete="off"></div>
 <div><label for="fArtist">歌う人</label><input id="fArtist" autocomplete="off"></div>
-<div class="full yt"><div><label for="fUrl">YouTube のリンク（はりつけると動画が見られるよ）</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></div><a id="ytLink" href="https://www.youtube.com/results?search_query=%E3%82%AC%E3%82%BA%E3%83%AC%E3%83%AC" target="_blank" rel="noopener">YouTube で見る</a></div>
+<div class="full yt"><div><label for="fUrl">YouTube のリンク</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></div></div>
+<div class="full ytb"><button class="btn pri" id="findBtn">🔍 YouTube でさがす</button><button class="btn" id="pasteBtn">📋 コピーしたリンクを入れる</button><a id="ytLink" class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube アプリで見る</a></div></div>
 </div>
 <span class="sample" id="sampleTag" hidden>これはおためしの曲だよ。書きかえると自分の曲になるよ</span>
 <div class="pl" id="pl">
@@ -189,6 +210,18 @@ body.play .pctl{display:flex}
 <button class="chip x" id="undoBtn">↶ もどす</button>
 <div class="chips" id="chips"></div>
 <div class="dia" id="dia"></div>
+</div>
+</div>
+<div class="sheet" id="sheet" hidden>
+<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+<div class="shd"><h2 id="sTitle">YouTube でさがす</h2><button class="btn" id="sClose">とじる</button></div>
+<form id="sForm" class="sq"><input id="sQ" type="search" enterkeyhint="search" autocomplete="off" aria-label="さがすことば"><button class="btn pri">さがす</button></form>
+<div id="sRes" class="sres"></div>
+<details id="keyBox" class="keybox"><summary>おうちの人へ：さがす機能の設定</summary>
+<p>この機能を使うには YouTube Data API のキーが必要です。キーはこの iPad の中にだけ保存され、ほかには送られません（YouTube への問い合わせにだけ使います）。</p>
+<ol><li>Google Cloud コンソールで「YouTube Data API v3」を有効にし、API キーを作成</li><li>キーの制限で「ウェブサイト」に <code>green70419-creator.github.io/*</code> を追加し、API は「YouTube Data API v3」だけに制限</li><li>下の欄に貼り付けて保存</li></ol>
+<div class="sq"><input id="keyIn" autocomplete="off" placeholder="AIza..." aria-label="API キー"><button class="btn" id="keySave" type="button">保存</button><button class="btn" id="keyDel" type="button">けす</button></div>
+</details>
 </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -261,7 +294,7 @@ function render(){
   $("fTitle").value=cur.title||"";$("fArtist").value=cur.artist||"";$("fUrl").value=cur.url||"";
   const u=(cur.url||"").trim();
   $("ytLink").href=/^https:\/\//.test(u)?u:"https://www.youtube.com/results?search_query="+encodeURIComponent("ガズレレ "+(cur.title||""));
-  $("ytLink").textContent=/^https:\/\//.test(u)?"YouTube で見る":"YouTube でさがす";
+  $("ytLink").hidden=!vid(u);
   $("sampleTag").hidden=!cur.sample;syncVideo();
   $("used").innerHTML=usedChords().map(c=>`<figure>${diagram(c,44)}<figcaption>${esc(c)}</figcaption></figure>`).join("");
   $("lines").innerHTML=cur.lines.map((l,li)=>{
@@ -299,7 +332,7 @@ function open(id){
 }
 
 function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
-function vid(u){u=(u||"").trim();const m=/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live)\/)([\w-]{11})/.exec(u);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
+function vid(u){u=(u||"").trim();const m=/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live|v)\/)([\w-]{11})/.exec(u);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),1800)}
 
 // --- events
@@ -328,6 +361,8 @@ $("pal").addEventListener("click",e=>{
 });
 $("pal").addEventListener("keydown",e=>{if(e.target.id==="otherIn"&&e.key==="Enter"&&!e.isComposing)$("otherOk").click()});
 
+function setUrl(v){v=(v||"").trim();if(cur.url===v)return;snapshot();cur.url=v;changed();render()}
+{let t=0;$("fUrl").addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{if(vid($("fUrl").value))setUrl($("fUrl").value)},400)})}
 for(const [id,k] of [["fTitle","title"],["fArtist","artist"],["fUrl","url"]]){
   $(id).addEventListener("change",()=>{const v=$(id).value;if(cur[k]===v)return;snapshot();cur[k]=v;changed();render()});
 }
@@ -364,15 +399,27 @@ $("zOut").addEventListener("click",()=>{zoom=Math.max(0.8,zoom-0.15);document.bo
 // youtube player
 let player=null,ready=false,apiReady=false,curVid="",A=null,B=null,loop=false;
 window.onYouTubeIframeAPIReady=()=>{apiReady=true;syncVideo()};
+let vErr=false;
+function makePlayer(v){
+  if(player){try{player.destroy()}catch(e){}player=null;ready=false}
+  if(!$("yt"))document.querySelector(".pl .vw").insertAdjacentHTML("afterbegin",'<div id="yt"></div>');
+  player=new YT.Player("yt",{videoId:v,host:"https://www.youtube.com",playerVars:{playsinline:1,rel:0,modestbranding:1,origin:location.origin,widget_referrer:location.href},events:{onReady:()=>{ready=true},onError:e=>ytErr(e.data),onStateChange:e=>{vErr=false;$("ytMsg").hidden=true;$("pp").textContent=e.data===1?"❚❚":"▶"}}});
+}
 function syncVideo(){
   const v=vid(cur&&cur.url);
-  $("ytMsg").hidden=!!v;
+  if(!vErr)$("ytMsg").hidden=!!v;
   if(!apiReady||v===curVid)return;
-  curVid=v;A=B=null;loop=false;paintAB();
-  if(!v){if(player){player.stopVideo()}$("yt").style.visibility="hidden";return}
-  $("yt").style.visibility="visible";
-  if(player&&ready){player.cueVideoById(v);return}
-  if(!player)player=new YT.Player("yt",{videoId:v,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true},onStateChange:e=>{$("pp").textContent=e.data===1?"❚❚":"▶"}}});
+  curVid=v;vErr=false;A=B=null;loop=false;paintAB();$("ytMsg").textContent="YouTube のリンクをはりつけると、ここで動画が見られるよ";$("ytMsg").hidden=!!v;
+  const el=()=>$("yt");
+  if(!v){try{if(player&&ready)player.stopVideo()}catch(e){}if(el())el().style.visibility="hidden";return}
+  if(el())el().style.visibility="visible";
+  if(player&&ready){try{player.cueVideoById(v);return}catch(e){}}
+  makePlayer(v);
+}
+function ytErr(code){
+  vErr=true;const m=$("ytMsg");m.hidden=false;
+  const why=code===101||code===150?"この動画は、ほかのアプリの中では見られないように なっているよ。":code===100?"この動画は見つからなかったよ。":"動画を読みこめなかったよ。";
+  m.innerHTML=`<span>${why}<br>べつの動画をさがすか、<a href="https://youtu.be/${esc(curVid)}" target="_blank" rel="noopener">YouTube アプリで見てね</a><br><small>（エラー ${esc(code)}）</small></span>`;
 }
 function paintAB(){$("aBtn").textContent=A==null?"ここから":"ここから "+fmt(A);$("bBtn").textContent=B==null?"ここまで":"ここまで "+fmt(B);$("loopBtn").classList.toggle("on",loop)}
 $("pc").addEventListener("click",e=>{
@@ -390,6 +437,50 @@ $("pc").addEventListener("click",e=>{
 });
 setInterval(()=>{if(loop&&ready&&player&&A!=null&&B!=null&&player.getCurrentTime()>=B)player.seekTo(A,true)},150);
 {const t=document.createElement("script");t.src="https://www.youtube.com/iframe_api";document.head.appendChild(t)}
+
+// paste
+$("pasteBtn").addEventListener("click",async()=>{
+  try{const t=await navigator.clipboard.readText();if(vid(t)){setUrl(t);toast("リンクを入れたよ")}else toast("YouTube のリンクがコピーされていないよ")}
+  catch(e){$("fUrl").focus();toast("リンクの欄を長おしして「ペースト」してね")}
+});
+// search
+const KEY="ukenote.ytkey";
+const getKey=()=>{try{return localStorage.getItem(KEY)||""}catch(e){return""}};
+function openSheet(){
+  $("sheet").hidden=false;$("sQ").value=(cur.title&&cur.title!=="新しい曲"&&!cur.sample?"ガズレレ "+cur.title:"ガズレレ ");
+  $("keyBox").open=!getKey();$("keyIn").value=getKey();
+  if(!getKey())$("sRes").innerHTML=`<p>さがす機能の設定がまだだよ。おうちの人に たのんでね。<br>または、YouTube アプリで動画を出して「共有」→「コピー」してから「📋 コピーしたリンクを入れる」をおしてね。</p>`;
+  else{$("sRes").innerHTML="";$("sQ").focus()}
+}
+function closeSheet(){$("sheet").hidden=true}
+$("findBtn").addEventListener("click",openSheet);
+$("sClose").addEventListener("click",closeSheet);
+$("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("keySave").addEventListener("click",()=>{const v=$("keyIn").value.trim();try{localStorage.setItem(KEY,v)}catch(e){}$("keyBox").open=false;toast("保存しました");$("sRes").innerHTML="";$("sQ").focus()});
+$("keyDel").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("keyIn").value="";toast("けしました")});
+let sTok=0;
+$("sForm").addEventListener("submit",async e=>{
+  e.preventDefault();const q=$("sQ").value.trim();const k=getKey();
+  if(!q)return;if(!k){$("keyBox").open=true;return}
+  const tok=++sTok;$("sRes").innerHTML="<p>さがしているよ…</p>";
+  try{
+    const u="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&safeSearch=strict&regionCode=JP&relevanceLanguage=ja&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(k);
+    const r=await fetch(u);const d=await r.json();if(tok!==sTok)return;
+    if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);
+    const items=(d.items||[]).filter(x=>x.id&&x.id.videoId);
+    if(!items.length){$("sRes").innerHTML="<p>見つからなかったよ。ことばをかえてみてね。</p>";return}
+    const dec=t=>{const x=document.createElement("textarea");x.innerHTML=t;return x.value};
+    $("sRes").innerHTML=items.map(x=>{const sn=x.snippet||{};const th=((sn.thumbnails||{}).medium||(sn.thumbnails||{}).default||{}).url||"";
+      return`<button type="button" data-v="${esc(x.id.videoId)}" data-t="${esc(dec(sn.title||""))}">${/^https:\/\//.test(th)?`<img src="${esc(th)}" alt="" loading="lazy">`:"<span></span>"}<span><b>${esc(dec(sn.title||""))}</b><small>${esc(dec(sn.channelTitle||""))}</small></span></button>`}).join("");
+  }catch(err){if(tok===sTok)$("sRes").innerHTML=`<p>さがせなかったよ。おうちの人に見てもらってね。<br><small>${esc(err.message)}</small></p>`}
+});
+$("sRes").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-v]");if(!b)return;
+  snapshot();cur.url="https://youtu.be/"+b.dataset.v;
+  if(!cur.title||cur.title==="新しい曲")cur.title=b.dataset.t.replace(/[【\[].*?[】\]]/g,"").trim().slice(0,40)||b.dataset.t.slice(0,40);
+  changed();render();closeSheet();toast("動画を入れたよ");
+});
 
 // backup
 $("expBtn").addEventListener("click",()=>{
