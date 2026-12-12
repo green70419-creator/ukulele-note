@@ -31,7 +31,7 @@ h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:4px 0 10px;font-weight
 .btn.ghost{background:transparent;border-color:currentColor}
 header .btn.ghost{color:#fff}
 .btn:disabled{opacity:.4;cursor:default}
-main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw) 220px}
+main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .meta{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .meta label{display:block;font-size:13px;color:var(--soft)}
 .meta input{width:100%;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
@@ -59,36 +59,55 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw) 220px}
 .ln input{width:100%;min-height:44px;font-size:18px;border-radius:8px;border:2px solid var(--wood);padding:0 8px;background:var(--bg);margin-top:6px}
 .add{display:flex;flex-direction:column;gap:8px;margin-top:14px}
 .add textarea{width:100%;min-height:110px;border-radius:12px;border:2px dashed var(--line);background:var(--card);padding:10px;font-size:16px}
-.pl{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0;margin:0 -2px}
-.pl .vw{position:relative;width:100%;max-width:min(100%,calc(34vh*16/9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+.side{display:contents}
+.pl{position:sticky;top:0;z-index:4;background:var(--bg);padding:8px 0}
+.pl .vw{position:relative;width:100%;max-width:min(100%,calc(24vh*16/9));margin:0 auto;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
 .pl .vw iframe,.pl .vw #yt{position:absolute;inset:0;width:100%;height:100%;border:0}
 .pl .vw p{position:absolute;inset:0;margin:0;display:grid;place-items:center;color:#fff;text-align:center;padding:16px;font-size:15px}
+body.fold .pl .vw{display:none}
 .pc{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}
 .pc button{min-height:44px;min-width:48px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;padding:0 10px}
 .pc button.on{background:var(--pink);border-color:var(--pink);color:#fff}
-.pc .sep{width:8px}
 .lact .tm{color:var(--wood);border-color:var(--wood);font-weight:800}
-.pal{position:fixed;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:10px max(16px,3vw) max(12px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;z-index:5}
-.pal .in{max-width:900px;margin:0 auto;display:flex;gap:12px;align-items:center}
-.pal .chips{display:flex;flex-wrap:wrap;gap:6px;flex:1}
-.chip{min-height:44px;min-width:52px;border-radius:12px;border:0;background:#fff;color:#1d2a33;font-weight:800;font-size:17px;padding:0 10px}
-.chip.cur{background:var(--pink);color:#fff}
-.chip.x{background:transparent;color:#fff;border:2px solid #fff8}
-.pal .hint{font-size:14px;opacity:.9;margin:0 0 6px;max-width:900px;margin-inline:auto}
-.pal .dia{background:#fff;border-radius:12px;padding:4px 6px;color:#1d2a33;text-align:center;flex:none}
-.pal .other{display:flex;gap:6px}
-.pal .other input{width:80px;min-height:44px;border-radius:12px;border:0;padding:0 8px;font-size:16px;color:#1d2a33;background:#fff}
-body.play #delBtn,body.play #expBtn,body.play label[for=impIn],body.play #undoBtn,body.play .pal,body.play .lact button:not(.tm),body.play .add,body.play .meta,body.play .tip.ed{display:none}
-body.play .pl .vw{max-width:min(100%,calc(26vh*16/9))}
+.menu{margin:14px 0 4px}
+.menu summary{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);font-weight:800;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu .tools{margin:10px 0 0}
+.pal{position:fixed;left:0;right:0;bottom:0;background:var(--sea);color:#fff;padding:6px max(12px,2vw) max(8px,env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0003;z-index:5}
+.pal .hint{font-size:13px;opacity:.9;margin:0 0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pal .in{display:flex;gap:8px;align-items:center}
+.pal .chips{display:flex;flex-wrap:nowrap;gap:6px;flex:1;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.chip{flex:none;min-height:46px;min-width:54px;border-radius:12px;border:0;background:#fff;color:#1d2a33;font-weight:800;font-size:18px;padding:0 10px}
+.chip.cur{background:var(--pink);color:#fff;box-shadow:0 0 0 3px #fff inset}
+.chip.x{background:transparent;color:#fff;border:2px solid #fff8;font-size:15px}
+.chip.x.cur{background:#fff;color:var(--sea)}
+.pal .dia{display:none;background:#fff;border-radius:10px;padding:2px 4px;color:#1d2a33;text-align:center;flex:none;font-size:13px;line-height:1.1}
+.pal .other{display:flex;gap:6px;flex:none}
+.pal .other input{width:76px;min-height:46px;border-radius:12px;border:0;padding:0 8px;font-size:16px;color:#1d2a33;background:#fff}
+main{padding-bottom:130px}
+body.play main{padding-bottom:60vh}
+body.play header{padding-block:8px}
+body.play header h1,body.play header .save,body.play header svg.deco{display:none}
+body.play .pal,body.play .lact button:not(.tm),body.play .add,body.play .meta,body.play .menu,body.play .sample{display:none!important}
+body.play .pl .vw{max-width:min(100%,calc(22vh*16/9))}
+body.play .used{gap:6px}body.play .used svg{width:34px;height:auto}body.play .used figure{padding:4px 6px 2px}
 body.play .ln{border-color:transparent;background:none;padding:2px 0}
 body.play .c{cursor:default}
 body.play .c span{font-size:calc(22px*var(--z,1.3))}
 body.play .c b{font-size:calc(15px*var(--z,1.3))}
-body.play .c.sp{display:none}
-body.play .c.sp.hc{display:inline-flex}
+body.play .c.ph{display:none}
 .pctl{display:none}
 body.play .pctl{display:flex}
-body.play main{padding-bottom:60vh}
+@media(min-width:900px) and (orientation:landscape){
+ main{max-width:1500px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
+ .side{display:flex;flex-direction:column;position:sticky;top:0;max-height:calc(100vh - 110px);overflow:auto;padding-top:8px}
+ .side .pl{order:-1}
+ body.play .side{max-height:100vh}
+ .pl{position:static}
+ .pl .vw,body.play .pl .vw{max-width:100%}
+ .pal .dia{display:block}
+ body.play main{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+}
 .toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:14px;opacity:0;transition:opacity .2s;z-index:9;pointer-events:none}
 .toast.show{opacity:1}
 .save{font-size:13px;opacity:.85}
@@ -111,64 +130,63 @@ body.play main{padding-bottom:60vh}
 </g>
 <g transform="translate(30 168)"><g fill="#ff5a5f"><ellipse cx="0" cy="-12" rx="9" ry="13"/><ellipse cx="0" cy="-12" rx="9" ry="13" transform="rotate(72)"/><ellipse cx="0" cy="-12" rx="9" ry="13" transform="rotate(144)"/><ellipse cx="0" cy="-12" rx="9" ry="13" transform="rotate(216)"/><ellipse cx="0" cy="-12" rx="9" ry="13" transform="rotate(288)"/></g><circle r="5" fill="#ffd23f"/></g>
 </svg>
-<h1>ウクレレ コード譜ノート</h1>
+<h1>ウクレレ コード<ruby>譜<rt>ふ</rt></ruby>ノート</h1>
 <div class="bar">
 <select id="songSel" aria-label="曲をえらぶ"></select>
 <button class="btn pri" id="newBtn">＋ 新しい曲</button>
 <button class="btn ghost" id="modeBtn">▶ えんそう</button>
 </div>
-<p class="save" id="saveSt">書いた曲はこの iPad（このブラウザ）に保存されます</p>
+<p class="save" id="saveSt">書いた曲は この iPad の中にのこるよ</p>
 </header>
 
 <main>
+<div class="side">
 <div class="meta">
 <div><label for="fTitle">曲名</label><input id="fTitle" autocomplete="off"></div>
-<div><label for="fArtist">歌手</label><input id="fArtist" autocomplete="off"></div>
-<div class="full yt"><div><label for="fUrl">YouTube のリンク（はりつけると下で再生できます）</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></div><a id="ytLink" href="https://www.youtube.com/results?search_query=%E3%82%AC%E3%82%BA%E3%83%AC%E3%83%AC" target="_blank" rel="noopener">YouTube で見る</a></div>
+<div><label for="fArtist">歌う人</label><input id="fArtist" autocomplete="off"></div>
+<div class="full yt"><div><label for="fUrl">YouTube のリンク（はりつけると動画が見られるよ）</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></div><a id="ytLink" href="https://www.youtube.com/results?search_query=%E3%82%AC%E3%82%BA%E3%83%AC%E3%83%AC" target="_blank" rel="noopener">YouTube で見る</a></div>
 </div>
-
-<span class="sample" id="sampleTag" hidden>これはサンプルの曲です。書きかえると自分の曲として保存されます</span>
-
+<span class="sample" id="sampleTag" hidden>これはおためしの曲だよ。書きかえると自分の曲になるよ</span>
 <div class="pl" id="pl">
-<div class="vw"><div id="yt"></div><p id="ytMsg">YouTube のリンクをはりつけると、ここで動画が見られます</p></div>
+<div class="vw"><div id="yt"></div><p id="ytMsg">YouTube のリンクをはりつけると、ここで動画が見られるよ</p></div>
 <div class="pc" id="pc">
 <button id="back5" aria-label="5秒もどる">−5秒</button>
-<button id="pp" aria-label="再生・停止">▶</button>
-<span class="sep"></span>
+<button id="pp" aria-label="スタート・ストップ">▶</button>
 <button data-r="0.5">0.5倍</button><button data-r="0.75">0.75倍</button><button data-r="1" class="on">ふつう</button>
-<span class="sep"></span>
-<button id="aBtn">A</button><button id="bBtn">B</button><button id="loopBtn">くり返し</button>
+<button id="aBtn">ここから</button><button id="bBtn">ここまで</button><button id="loopBtn">くり返し</button>
+<button id="foldBtn" aria-label="動画を小さくたたむ">たたむ</button>
 </div>
 </div>
+<details class="menu" id="menu"><summary>☰ メニュー</summary>
 <div class="tools">
-<button class="btn" id="undoBtn">↶ もどす</button>
 <button class="btn" id="tDown">キー −1</button>
 <button class="btn" id="tUp">キー ＋1</button>
-<span class="grow"></span>
 <button class="btn" id="copyBtn">テキストでコピー</button>
-<button class="btn" id="expBtn">バックアップ保存</button>
-<label class="btn" for="impIn" style="display:inline-flex;align-items:center">バックアップ読みこみ</label><input type="file" id="impIn" accept=".json,application/json" hidden>
-<button class="btn ghost" id="delBtn" style="color:var(--pink)">曲をけす</button>
+<button class="btn" id="expBtn">バックアップをとる</button>
+<label class="btn" for="impIn" style="display:inline-flex;align-items:center">バックアップからもどす</label><input type="file" id="impIn" accept=".json,application/json" hidden>
+<button class="btn ghost" id="delBtn" style="color:var(--pink)">この曲をけす</button>
 </div>
-
+</details>
+</div>
+<div class="body">
 <div class="pctl tools">
 <button class="btn pri" id="scrollBtn">⇣ 自動スクロール</button>
 <label for="spd" style="font-size:14px">はやさ</label><input id="spd" type="range" min="1" max="10" value="3" style="width:120px">
 <button class="btn" id="zOut">文字 小</button><button class="btn" id="zIn">文字 大</button>
 </div>
-
 <div class="used" id="used" aria-label="この曲で使うコード"></div>
 <div class="lines" id="lines"></div>
-
 <div class="add">
-<textarea id="bulk" placeholder="歌詞をここに書いて（1行ずつ）、下のボタンで追加。&#10;コードだけの行（イントロなど）は空の行を追加してね。"></textarea>
-<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="addLines">歌詞を追加</button><button class="btn" id="addBlank">空の行（コードだけ）を追加</button></div>
+<textarea id="bulk" placeholder="かしを ここに書いてね（1行ずつ）。&#10;書けたら下のボタンをおしてね。"></textarea>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="addLines">かしを入れる</button><button class="btn" id="addBlank">コードだけの行を入れる</button></div>
+</div>
 </div>
 </main>
 
 <div class="pal" id="pal">
-<p class="hint" id="hint">歌詞の文字をタップしてから、コードをえらんでね</p>
+<p class="hint" id="hint"></p>
 <div class="in">
+<button class="chip x" id="undoBtn">↶ もどす</button>
 <div class="chips" id="chips"></div>
 <div class="dia" id="dia"></div>
 </div>
@@ -186,7 +204,7 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const LS="ukenote.songs";
 
-function sampleSong(){return{id:"sample",sample:true,title:"うみのうた（サンプル）",artist:"",url:"",updated:0,lines:[
+function sampleSong(){return{id:"sample",sample:true,title:"うみのうた（おためし）",artist:"",url:"",updated:0,lines:[
 {t:"あおいうみに　かぜがふく",c:{0:"C",6:"Am"}},
 {t:"しろいくもが　ながれてく",c:{0:"F",6:"G7"}},
 {t:"ウクレレもって　うたおうよ",c:{0:"C",7:"Am"}},
@@ -219,7 +237,7 @@ function transpose(ch,n){
 
 function snapshot(){hist.push(JSON.stringify(cur));if(hist.length>60)hist.shift();$("undoBtn").disabled=false}
 function changed(){
-  if(cur.sample){cur.sample=false;delete songs.sample;cur.id=uid();if(!cur.title||cur.title.includes("サンプル"))cur.title=cur.title.replace("（サンプル）","")}
+  if(cur.sample){cur.sample=false;delete songs.sample;cur.id=uid();cur.title=(cur.title||"").replace("（おためし）","")}
   cur.updated=Date.now();songs[cur.id]=cur;saveLocal();queueSave(cur);renderSel();$("sampleTag").hidden=true;
 }
 
@@ -252,9 +270,9 @@ function render(){
     for(let i=0;i<n;i++){
       const ch=chars[i];const sp=ch===undefined||ch==="　"||ch===" ";const cd=l.c[i];
       const on=sel&&sel.l===li&&sel.i===i;
-      cells+=`<button class="c${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
+      cells+=`<button class="c${ch===undefined?" ph":""}${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
     }
-    return`<div class="ln"><div class="cells">${cells}</div>${editLine===li?`<input id="lnEdit" value="${esc(l.t)}" aria-label="歌詞をなおす">`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"歌詞をなおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
+    return`<div class="ln"><div class="cells">${cells}</div>${editLine===li?`<input id="lnEdit" value="${esc(l.t)}" aria-label="かしをなおす">`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
   }).join("");
   if(editLine>=0){const e=$("lnEdit");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
   renderPal();$("undoBtn").disabled=!hist.length;
@@ -262,20 +280,17 @@ function render(){
 
 function renderPal(){
   const extra=usedChords().filter(c=>!PAL.includes(c));
-  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button class="chip x" data-c="">コードをけす</button><span class="other"><input id="otherIn" placeholder="ほか" aria-label="ほかのコード" autocapitalize="characters" autocomplete="off"><button class="chip x" id="otherOk">置く</button></span>`;
-  $("dia").innerHTML=diagram(chosen,54)+`<div style="font-weight:800">${esc(chosen)}</div>`;
-  $("hint").textContent=sel?"コードをえらぶと、えらんだ文字の上に置かれます":"歌詞の文字をタップしてから、コードをえらんでね";
+  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button class="chip x${chosen===""?" cur":""}" data-c="">けしゴム</button><span class="other"><input id="otherIn" placeholder="ほか" aria-label="ほかのコード" autocapitalize="characters" autocomplete="off"><button class="chip x" id="otherOk">えらぶ</button></span>`;
+  $("dia").innerHTML=chosen?diagram(chosen,40)+`<div style="font-weight:800">${esc(chosen)}</div>`:"";
+  $("hint").textContent=chosen?`「${chosen}」をえらんでいるよ。かしの文字をタップするとおけるよ（もう一度タップでけせる）`:"けしゴム：けしたいコードの文字をタップしてね";
 }
 
-function placeChord(c){
-  if(c)chosen=c;
-  if(!sel){renderPal();return}
-  const l=cur.lines[sel.l];if(!l){sel=null;return}
+function choose(c){chosen=c;renderPal()}
+function tapCell(li,i){
+  const l=cur.lines[li];if(!l)return;
   snapshot();
-  if(!c||l.c[sel.i]===c)delete l.c[sel.i];else l.c[sel.i]=c;
-  changed();
-  // つぎのコードの場所へすすめる
-  render();
+  if(!chosen||l.c[i]===chosen)delete l.c[i];else l.c[i]=chosen;
+  sel={l:li,i};changed();render();
 }
 
 function open(id){
@@ -291,14 +306,14 @@ function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");cle
 $("lines").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   const li=+b.dataset.l;
-  if(b.classList.contains("c")){if(play)return;const i=+b.dataset.i;sel=sel&&sel.l===li&&sel.i===i?null:{l:li,i};render();return}
+  if(b.classList.contains("c")){if(play)return;tapCell(li,+b.dataset.i);return}
   const a=b.dataset.a;
   if(a==="tm"){if(ready&&player){player.seekTo(cur.lines[li].s,true);player.playVideo()}else toast("先に YouTube のリンクを入れてね");return}
-  if(a==="rec"){if(!ready||!player){toast("先に YouTube のリンクを入れてね");return}snapshot();cur.lines[li].s=Math.max(0,player.getCurrentTime()-1);changed();render();toast("この行の時間をきろくしました");return}
+  if(a==="rec"){if(!ready||!player){toast("先に YouTube のリンクを入れてね");return}snapshot();cur.lines[li].s=Math.max(0,player.getCurrentTime()-1);changed();render();toast("この行の時間をきろくしたよ");return}
   if(a==="edit"){if(editLine===li){commitEdit()}else{commitEdit();editLine=li}render()}
   if(a==="up"&&li>0){snapshot();const x=cur.lines.splice(li,1)[0];cur.lines.splice(li-1,0,x);sel=null;changed();render()}
   if(a==="ins"){snapshot();cur.lines.splice(li+1,0,{t:"",c:{}});editLine=li+1;sel=null;changed();render()}
-  if(a==="del"){snapshot();cur.lines.splice(li,1);sel=null;editLine=-1;changed();render();toast("行をけしました（もどすで元にもどせます）")}
+  if(a==="del"){snapshot();cur.lines.splice(li,1);sel=null;editLine=-1;changed();render();toast("行をけしたよ（もどすで元にもどせる）")}
 });
 function commitEdit(){
   const e=$("lnEdit");if(editLine<0||!e)return;
@@ -308,8 +323,8 @@ function commitEdit(){
 $("lines").addEventListener("keydown",e=>{if(e.target.id==="lnEdit"&&e.key==="Enter"&&!e.isComposing){commitEdit();render()}});
 $("pal").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.id==="otherOk"){const v=$("otherIn").value.trim().replace(/^([a-g])/,m=>m.toUpperCase());if(v)placeChord(v);return}
-  if("c" in b.dataset)placeChord(b.dataset.c);
+  if(b.id==="otherOk"){const v=$("otherIn").value.trim().replace(/^([a-g])/,m=>m.toUpperCase());if(v)choose(v);return}
+  if("c" in b.dataset)choose(b.dataset.c);
 });
 $("pal").addEventListener("keydown",e=>{if(e.target.id==="otherIn"&&e.key==="Enter"&&!e.isComposing)$("otherOk").click()});
 
@@ -319,21 +334,21 @@ for(const [id,k] of [["fTitle","title"],["fArtist","artist"],["fUrl","url"]]){
 $("songSel").addEventListener("change",e=>{commitEdit();open(e.target.value)});
 $("newBtn").addEventListener("click",()=>{commitEdit();cur={id:uid(),title:"新しい曲",artist:"",url:"",updated:Date.now(),lines:[{t:"",c:{}}]};songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;hist=[];render();renderSel();$("fTitle").focus();$("fTitle").select()});
 $("undoBtn").addEventListener("click",()=>{if(!hist.length)return;const p=JSON.parse(hist.pop());const wasId=cur.id;cur=p;if(cur.sample){cur.sample=false;cur.id=wasId}cur.updated=Date.now();songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;render();renderSel()});
-function tr(n){snapshot();cur.lines.forEach(l=>{for(const k in l.c)l.c[k]=transpose(l.c[k],n)});chosen=transpose(chosen,n);changed();render();toast("キーを "+(n>0?"上げ":"下げ")+"ました")}
+function tr(n){snapshot();cur.lines.forEach(l=>{for(const k in l.c)l.c[k]=transpose(l.c[k],n)});chosen=transpose(chosen,n);changed();render();toast("キーを "+(n>0?"上げ":"下げ")+"たよ")}
 $("tUp").addEventListener("click",()=>tr(1));$("tDown").addEventListener("click",()=>tr(-1));
-$("addLines").addEventListener("click",()=>{const v=$("bulk").value.split(/\r?\n/).map(s=>s.trimEnd()).filter(s=>s.trim());if(!v.length){$("bulk").focus();return}snapshot();if(cur.lines.length===1&&!cur.lines[0].t&&!Object.keys(cur.lines[0].c).length)cur.lines=[];v.forEach(t=>cur.lines.push({t,c:{}}));$("bulk").value="";changed();render();toast(v.length+" 行を追加しました")});
+$("addLines").addEventListener("click",()=>{const v=$("bulk").value.split(/\r?\n/).map(s=>s.trimEnd()).filter(s=>s.trim());if(!v.length){$("bulk").focus();return}snapshot();if(cur.lines.length===1&&!cur.lines[0].t&&!Object.keys(cur.lines[0].c).length)cur.lines=[];v.forEach(t=>cur.lines.push({t,c:{}}));$("bulk").value="";changed();render();toast(v.length+" 行 入れたよ")});
 $("addBlank").addEventListener("click",()=>{snapshot();cur.lines.push({t:"",c:{}});changed();render()});
 $("delBtn").addEventListener("click",()=>{
   const b=$("delBtn");
-  if(!b.dataset.sure){b.dataset.sure="1";b.textContent="ほんとうにけす？";setTimeout(()=>{delete b.dataset.sure;b.textContent="曲をけす"},3000);return}
-  delete b.dataset.sure;b.textContent="曲をけす";
-  if(cur.sample){toast("サンプルはけせません");return}
+  if(!b.dataset.sure){b.dataset.sure="1";b.textContent="ほんとうにけす？";setTimeout(()=>{delete b.dataset.sure;b.textContent="この曲をけす"},3000);return}
+  delete b.dataset.sure;b.textContent="この曲をけす";
+  if(cur.sample){toast("おためしの曲はけせないよ");return}
   const id=cur.id;delete songs[id];saveLocal();
-  const l=list();l.length?open(l[0].id):open("sample");toast("けしました");
+  const l=list();l.length?open(l[0].id):open("sample");toast("けしたよ");
 });
 $("copyBtn").addEventListener("click",async()=>{
   const txt=(cur.title?cur.title+(cur.artist?" / "+cur.artist:"")+"\n\n":"")+cur.lines.map(l=>{const ch=[...l.t];let o="";const n=Math.max(ch.length,...Object.keys(l.c).map(k=>+k+1),0);for(let i=0;i<n;i++){if(l.c[i])o+="["+l.c[i]+"]";o+=ch[i]??" "}return o.trimEnd()}).join("\n");
-  try{await navigator.clipboard.writeText(txt);toast("コピーしました")}catch(e){toast("コピーできませんでした")}
+  try{await navigator.clipboard.writeText(txt);toast("コピーしたよ")}catch(e){toast("コピーできなかったよ")}
 });
 
 // play mode
@@ -359,17 +374,18 @@ function syncVideo(){
   if(player&&ready){player.cueVideoById(v);return}
   if(!player)player=new YT.Player("yt",{videoId:v,playerVars:{playsinline:1,rel:0,modestbranding:1},events:{onReady:()=>{ready=true},onStateChange:e=>{$("pp").textContent=e.data===1?"❚❚":"▶"}}});
 }
-function paintAB(){$("aBtn").textContent=A==null?"A":"A "+fmt(A);$("bBtn").textContent=B==null?"B":"B "+fmt(B);$("loopBtn").classList.toggle("on",loop)}
+function paintAB(){$("aBtn").textContent=A==null?"ここから":"ここから "+fmt(A);$("bBtn").textContent=B==null?"ここまで":"ここまで "+fmt(B);$("loopBtn").classList.toggle("on",loop)}
 $("pc").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
+  if(b.id==="foldBtn"){const f=document.body.classList.toggle("fold");b.textContent=f?"動画を出す":"たたむ";return}
   if(!ready||!player){toast("先に YouTube のリンクを入れてね");return}
   const t=player.getCurrentTime();
   if(b.dataset.r){player.setPlaybackRate(+b.dataset.r);$("pc").querySelectorAll("[data-r]").forEach(x=>x.classList.toggle("on",x===b));return}
   if(b.id==="pp"){player.getPlayerState()===1?player.pauseVideo():player.playVideo()}
   if(b.id==="back5")player.seekTo(Math.max(0,t-5),true);
   if(b.id==="aBtn"){A=t;if(B!=null&&B<=A)B=null}
-  if(b.id==="bBtn"){if(A==null||t<=A){toast("先に A（はじめ）をきめてね");return}B=t;loop=true;player.seekTo(A,true);player.playVideo()}
-  if(b.id==="loopBtn"){if(A==null||B==null){toast("A と B を押して、くり返す場所をきめてね");return}loop=!loop}
+  if(b.id==="bBtn"){if(A==null||t<=A){toast("先に「ここから」をおしてね");return}B=t;loop=true;player.seekTo(A,true);player.playVideo()}
+  if(b.id==="loopBtn"){if(A==null||B==null){toast("「ここから」と「ここまで」をおしてね");return}loop=!loop}
   paintAB();
 });
 setInterval(()=>{if(loop&&ready&&player&&A!=null&&B!=null&&player.getCurrentTime()>=B)player.seekTo(A,true)},150);
@@ -385,8 +401,8 @@ $("impIn").addEventListener("change",async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const o=JSON.parse(await f.text());const ss=o&&o.songs;if(!ss||typeof ss!=="object")throw 0;
     let n=0;for(const k in ss){const v=ss[k];if(v&&v.id&&Array.isArray(v.lines)&&(!songs[k]||(songs[k].updated||0)<(v.updated||0))){songs[k]=v;n++}}
-    saveLocal();renderSel();const l=list();if(cur.sample&&l.length)open(l[0].id);toast(n+" 曲を読みこみました")}
-  catch(err){toast("読みこめませんでした")}
+    saveLocal();renderSel();const l=list();if(cur.sample&&l.length)open(l[0].id);toast(n+" 曲もどしたよ")}
+  catch(err){toast("読みこめなかったよ")}
 });
 
 // start
