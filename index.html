@@ -60,6 +60,34 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .keybox code{overflow-wrap:anywhere}
 .pl .vw p a{color:#fff;font-weight:800}
 @media(max-width:520px){.sres button{grid-template-columns:110px minmax(0,1fr)}.sres img{width:110px}}
+.lbody h3{font-size:16px;margin:16px 0 6px;color:var(--soft)}
+.lrow{display:flex;gap:8px;align-items:center;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:8px}
+.lrow .nm{flex:1;text-align:start;background:none;border:0;min-height:44px;font-size:17px;font-weight:800;padding:0}
+.lrow .nm small{display:block;font-weight:500;font-size:13px;color:var(--soft)}
+.lrow.cur{border-color:var(--pink)}
+.lrow .del{color:var(--pink);border-color:var(--pink)}
+.lrow .yes{background:var(--pink);color:#fff}
+.lrow .btn{min-height:44px;padding:0 12px;border:2px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:8px}
+.clab{margin:10px 0 6px;font-weight:800;font-size:15px}
+.keys{display:flex;flex-wrap:wrap;gap:6px}
+.keys button{min-height:44px;min-width:50px;border-radius:10px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:16px;padding:0 8px}
+.keys button.on{background:var(--pink);border-color:var(--pink);color:#fff}
+.cname{width:100%;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:0 12px;font-size:20px;font-weight:800}
+.cprev{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.cdia{background:#fff;color:#1d2a33;border-radius:14px;padding:10px 14px}
+.cdia b{display:block;font-size:24px}
+.cnote{font-size:14px;color:var(--soft);margin:0}
+.fgrid{display:grid;grid-template-columns:repeat(4,48px);gap:4px;justify-content:center;margin:8px 0}
+.fgrid button{height:40px;border:1px solid var(--line);background:var(--card);border-radius:6px;font-size:16px}
+.fgrid button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.fgrid .s{font-size:13px;color:var(--soft);text-align:center}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.big{width:100%;margin-top:16px;min-height:52px;font-size:18px}
+.cmine{margin-top:14px}
+.cmine .keys button{position:relative}
+.used figure{cursor:pointer}
+@media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
 .tip{font-size:13px;color:var(--soft);margin:8px 0 0}
 .sample{display:inline-block;font-size:13px;background:var(--sel);padding:2px 10px;border-radius:99px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
@@ -154,6 +182,7 @@ body.play .pctl{display:flex}
 <h1>ウクレレ コード<ruby>譜<rt>ふ</rt></ruby>ノート</h1>
 <div class="bar">
 <select id="songSel" aria-label="曲をえらぶ"></select>
+<button class="btn" id="listBtn">📂 曲のリスト</button>
 <button class="btn pri" id="newBtn">＋ 新しい曲</button>
 <button class="btn ghost" id="modeBtn">▶ えんそう</button>
 </div>
@@ -225,11 +254,37 @@ body.play .pctl{display:flex}
 </details>
 </div>
 </div>
+<div class="sheet" id="lSheet" hidden>
+<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="lTitle">
+<div class="shd"><h2 id="lTitle">曲のリスト</h2><button class="btn" id="lClose">とじる</button></div>
+<div id="lBody" class="lbody"></div>
+</div>
+</div>
+<div class="sheet" id="cSheet" hidden>
+<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="cTitle">
+<div class="shd"><h2 id="cTitle">ほかのコード</h2><button class="btn" id="cClose">とじる</button></div>
+<div class="cgrid">
+<div>
+<p class="clab">① 音をえらぶ</p><div class="keys" id="cRoots"></div>
+<p class="clab">② しゅるいをえらぶ</p><div class="keys" id="cTypes"></div>
+<p class="clab">名前を書いてもいいよ</p><input id="cName" class="cname" autocomplete="off" autocapitalize="characters" aria-label="コードの名前">
+</div>
+<div class="cprev">
+<div id="cDia" class="cdia"></div>
+<p id="cNote" class="cnote"></p>
+<button class="btn" id="cEditBtn">✎ おさえ方をなおす</button>
+<div id="cEdit" hidden><p class="cnote">おさえる場所をタップしてね。いちばん上の ○ は「おさえない」だよ。</p><div id="cGrid" class="fgrid"></div><div class="row"><button class="btn" id="cSaveShape">この おさえ方を保存</button><button class="btn" id="cResetShape">元にもどす</button></div></div>
+</div>
+</div>
+<button class="btn pri big" id="cUse">このコードをつかう</button>
+<div id="cMine" class="cmine"></div>
+</div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
 {
-const SHAPES={C:"0003",Cm:"0333",C7:"0001",Cmaj7:"0002",D:"2220",Dm:"2210",D7:"2223",Dm7:"2213",E:"4442",Em:"0432",E7:"1202",Em7:"0202",F:"2010",Fm:"1013",F7:"2313",G:"0232",Gm:"0231",G7:"0212",Gm7:"0211",A:"2100",Am:"2000",A7:"0100",Am7:"0000",Bb:"3211",Bbm:"3111",Bb7:"1211",B:"4322",B7:"2322",Bm:"4222",Bm7:"2222","C#":"1114","C#m":"1104","C#7":"1112","C#m7":"1102",Eb:"0331",Eb7:"3334","F#":"3121","F#m":"2120","F#7":"3424","F#m7":"2424",Ab:"5343",Ab7:"1323",Cm7:"3333",Fmaj7:"2413",Gmaj7:"0222",Amaj7:"1100",Dmaj7:"2224"};
+const SHAPES={C:"0003",Cm:"0333",C7:"0001",Cmaj7:"0002",D:"2220",Dm:"2210",D7:"2223",Dm7:"2213",E:"4442",Em:"0432",E7:"1202",Em7:"0202",F:"2010",Fm:"1013",F7:"2313",G:"0232",Gm:"0231",G7:"0212",Gm7:"0211",A:"2100",Am:"2000",A7:"0100",Am7:"0000",Bb:"3211",Bbm:"3111",Bb7:"1211",B:"4322",B7:"2322",Bm:"4222",Bm7:"2222","C#":"1114","C#m":"1104","C#7":"1112","C#m7":"1102",Eb:"0331",Eb7:"3334","F#":"3121","F#m":"2120","F#7":"3424","F#m7":"2424",Ab:"5343",Ab7:"1323",Cm7:"3333",Fmaj7:"2413",Gmaj7:"0222",Amaj7:"1100",Dmaj7:"2224",Cadd9:"0203",Gadd9:"0252",Fadd9:"0010",Csus4:"0013",Dsus4:"0230",Gsus4:"0233",Asus4:"2200",Esus4:"4400",Bm7b5:"2212","Bm7-5":"2212",Edim:"0101",Cdim:"2323",C6:"0000",F6:"2213",G6:"0202",A6:"2424",Dm6:"2212",Am6:"2423",Em6:"0102"};
 const PAL=["C","Am","F","G7","G","Dm","Em","E7","A7","D7","C7","Am7"];
 const NOTES=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
 const FLAT={Db:"C#",Gb:"F#","A#":"Bb","D#":"Eb","G#":"Ab"};
@@ -251,16 +306,54 @@ let play=false,scrolling=false,zoom=1.3;
 function loadLocal(){try{const o=JSON.parse(localStorage.getItem(LS)||"{}");if(o&&typeof o==="object")songs=o}catch(e){}}
 function saveLocal(){try{localStorage.setItem(LS,JSON.stringify(songs))}catch(e){}}
 
-function diagram(name,w=54){
-  const s=SHAPES[name]||SHAPES[name.replace(/^([A-G][#b]?)/,r=>FLAT[r]||r)];
-  if(!s)return`<svg width="${w}" height="${w*1.2}" viewBox="0 0 50 60"><text x="25" y="34" text-anchor="middle" font-size="9" fill="currentColor">図なし</text></svg>`;
-  const f=[...s].map(Number),mx=Math.max(4,...f),x=i=>8+i*11.3,y=k=>8+k*12;
-  let g=`<rect x="7" y="6" width="36" height="3" fill="currentColor"/>`;
-  for(let i=0;i<4;i++)g+=`<line x1="${x(i)}" y1="8" x2="${x(i)}" y2="${y(mx)}" stroke="currentColor" stroke-width="1"/>`;
-  for(let k=1;k<=mx;k++)g+=`<line x1="${x(0)}" y1="${y(k)}" x2="${x(3)}" y2="${y(k)}" stroke="currentColor" stroke-width="1"/>`;
-  f.forEach((v,i)=>{if(v>0)g+=`<circle cx="${x(i)}" cy="${y(v)-6}" r="4.2" fill="#ff5a5f"/>`});
-  return`<svg width="${w}" height="${w*(y(mx)+4)/50}" viewBox="0 0 50 ${y(mx)+4}" role="img" aria-label="${esc(name)} の押さえ方">${g}</svg>`;
+const QUAL={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],M7:[0,4,7,11],"△7":[0,4,7,11],mM7:[0,3,7,11],mmaj7:[0,3,7,11],"6":[0,4,7,9],m6:[0,3,7,9],sus4:[0,5,7],sus2:[0,2,7],"7sus4":[0,5,7,10],dim:[0,3,6],"dim7":[0,3,6,9],"°":[0,3,6],m7b5:[0,3,6,10],"m7-5":[0,3,6,10],"m7(b5)":[0,3,6,10],"m7(-5)":[0,3,6,10],aug:[0,4,8],"+":[0,4,8],add9:[0,2,4,7],"9":[0,2,4,7,10],m9:[0,2,3,7,10],maj9:[0,2,4,7,11],madd9:[0,2,3,7],"69":[0,2,4,7,9],"7b9":[0,1,4,7,10],"7#9":[0,3,4,7,10],"aug7":[0,4,8,10],"7#5":[0,4,8,10],"7+5":[0,4,8,10],"7b5":[0,4,6,10],"7-5":[0,4,6,10]};
+const PC={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11,Cb:11,"E#":5,Fb:4,"B#":0};
+function parseChord(n){
+  const m=/^([A-G][#b]?)([^/]*)(?:\/([A-G][#b]?))?$/.exec((n||"").trim());if(!m)return null;
+  const q=m[2].replace(/[()]/g,x=>x).replace(/^maj$/,"").replace(/^min/,"m").replace(/^-$/,"m");
+  const iv=QUAL[q]??QUAL[q.replace(/[()]/g,"")];if(!iv||PC[m[1]]==null)return null;
+  return{root:PC[m[1]],tones:[...new Set(iv.map(x=>(PC[m[1]]+x)%12))],fifth:iv.includes(7)?(PC[m[1]]+7)%12:null};
 }
+const OPEN=[7,0,4,9];
+function findShape(n){
+  const c=parseChord(n);if(!c)return"";
+  const need=new Set(c.tones);if(need.size>4&&c.fifth!=null)need.delete(c.fifth);
+  if(need.size>4)return"";
+  let best=null,bs=1e9;
+  for(const lim of [5,9]){
+    const opts=OPEN.map(o=>{const a=[];for(let f=0;f<=lim;f++)if(c.tones.includes((o+f)%12))a.push(f);return a});
+    for(const a of opts[0])for(const b of opts[1])for(const d of opts[2])for(const e of opts[3]){
+      const f=[a,b,d,e],got=new Set(f.map((x,i)=>(OPEN[i]+x)%12));
+      if([...need].some(t=>!got.has(t)))continue;
+      const fr=f.filter(x=>x>0),span=fr.length?Math.max(...fr)-Math.min(...fr):0;if(span>3)continue;
+      const sc=f.reduce((x,y)=>x+y,0)+span*2+fr.length+(new Set(fr).size===1&&fr.length>1?-2:0);
+      if(sc<bs){bs=sc;best=f.join(",")}
+    }
+    if(best)break;
+  }
+  return best?best.split(",").map(Number).map(x=>x>9?"x":String(x)).join(""):"";
+}
+let MYSHAPES={};try{MYSHAPES=JSON.parse(localStorage.getItem("ukenote.shapes")||"{}")||{}}catch(e){}
+let MYCH=[];try{MYCH=JSON.parse(localStorage.getItem("ukenote.mych")||"[]")||[]}catch(e){}
+const saveMine=()=>{try{localStorage.setItem("ukenote.shapes",JSON.stringify(MYSHAPES));localStorage.setItem("ukenote.mych",JSON.stringify(MYCH))}catch(e){}};
+function shapeOf(name){
+  const alt=name.replace(/^([A-G][#b]?)/,r=>FLAT[r]||r);
+  if(MYSHAPES[name])return{s:MYSHAPES[name],k:"my"};
+  const t=SHAPES[name]||SHAPES[alt];if(t)return{s:t,k:"std"};
+  const f=findShape(name);return f?{s:f,k:"auto"}:{s:"",k:""};
+}
+function drawShape(s,name,w){
+  if(!s)return`<svg width="${w}" height="${w*1.2}" viewBox="0 0 50 60"><text x="25" y="34" text-anchor="middle" font-size="9" fill="currentColor">図なし</text></svg>`;
+  const f=[...s].map(Number),fr=f.filter(x=>x>0);let base=1;const mxa=fr.length?Math.max(...fr):0;
+  if(mxa>5)base=Math.min(...fr);
+  const rows=Math.max(4,mxa-base+1),x=i=>10+i*11,y=k=>8+k*12;
+  let g=base===1?`<rect x="9" y="6" width="34" height="3" fill="currentColor"/>`:`<text x="1" y="${y(1)-3}" font-size="7" fill="currentColor">${base}</text>`;
+  for(let i=0;i<4;i++)g+=`<line x1="${x(i)}" y1="8" x2="${x(i)}" y2="${y(rows)}" stroke="currentColor" stroke-width="1"/>`;
+  for(let k=1;k<=rows;k++)g+=`<line x1="${x(0)}" y1="${y(k)}" x2="${x(3)}" y2="${y(k)}" stroke="currentColor" stroke-width="1"/>`;
+  f.forEach((v,i)=>{if(v>0)g+=`<circle cx="${x(i)}" cy="${y(v-base+1)-6}" r="4.2" fill="#ff5a5f"/>`});
+  return`<svg width="${w}" height="${w*(y(rows)+4)/50}" viewBox="0 0 50 ${y(rows)+4}" role="img" aria-label="${esc(name)} のおさえ方">${g}</svg>`;
+}
+function diagram(name,w=54){return drawShape(shapeOf(name).s,name,w)}
 
 function transpose(ch,n){
   const m=/^([A-G])([#b]?)(.*)$/.exec(ch);if(!m)return ch;
@@ -297,7 +390,7 @@ function render(){
   $("ytLink").href=/^https:\/\//.test(u)?u:"https://www.youtube.com/results?search_query="+encodeURIComponent("ガズレレ "+(cur.title||""));
   $("ytLink").hidden=!vid(u);
   $("sampleTag").hidden=!cur.sample;syncVideo();
-  $("used").innerHTML=usedChords().map(c=>`<figure>${diagram(c,44)}<figcaption>${esc(c)}</figcaption></figure>`).join("");
+  $("used").innerHTML=usedChords().map(c=>`<figure data-c="${esc(c)}" role="button" tabindex="0" aria-label="${esc(c)} のおさえ方を見る">${diagram(c,44)}<figcaption>${esc(c)}</figcaption></figure>`).join("");
   $("lines").innerHTML=cur.lines.map((l,li)=>{
     const chars=[...l.t];const n=Math.max(chars.length,8,...Object.keys(l.c).map(k=>+k+1));
     let cells="";
@@ -313,8 +406,8 @@ function render(){
 }
 
 function renderPal(){
-  const extra=usedChords().filter(c=>!PAL.includes(c));
-  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button class="chip x${chosen===""?" cur":""}" data-c="">けしゴム</button><span class="other"><input id="otherIn" placeholder="ほか" aria-label="ほかのコード" autocapitalize="characters" autocomplete="off"><button class="chip x" id="otherOk">えらぶ</button></span>`;
+  const extra=[...new Set(MYCH.concat(usedChords(),chosen?[chosen]:[]))].filter(c=>!PAL.includes(c));
+  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button class="chip x${chosen===""?" cur":""}" data-c="">けしゴム</button><button class="chip x" id="otherOk">＋ ほかのコード</button>`;
   $("dia").innerHTML=chosen?diagram(chosen,40)+`<div style="font-weight:800">${esc(chosen)}</div>`:"";
   $("hint").textContent=chosen?`「${chosen}」をえらんでいるよ。かしの文字をタップするとおけるよ（もう一度タップでけせる）`:"けしゴム：けしたいコードの文字をタップしてね";
 }
@@ -357,10 +450,10 @@ function commitEdit(){
 $("lines").addEventListener("keydown",e=>{if(e.target.id==="lnEdit"&&e.key==="Enter"&&!e.isComposing){commitEdit();render()}});
 $("pal").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
-  if(b.id==="otherOk"){const v=$("otherIn").value.trim().replace(/^([a-g])/,m=>m.toUpperCase());if(v)choose(v);return}
+  if(b.id==="otherOk"){openChord(chosen&&!PAL.includes(chosen)?chosen:"");return}
   if("c" in b.dataset)choose(b.dataset.c);
 });
-$("pal").addEventListener("keydown",e=>{if(e.target.id==="otherIn"&&e.key==="Enter"&&!e.isComposing)$("otherOk").click()});
+
 
 function setUrl(v){v=(v||"").trim();if(cur.url===v)return;snapshot();cur.url=v;changed();render()}
 {let t=0;$("fUrl").addEventListener("input",()=>{clearTimeout(t);t=setTimeout(()=>{if(vid($("fUrl").value))setUrl($("fUrl").value)},400)})}
@@ -379,8 +472,7 @@ $("delBtn").addEventListener("click",()=>{
   if(!b.dataset.sure){b.dataset.sure="1";b.textContent="ほんとうにけす？";setTimeout(()=>{delete b.dataset.sure;b.textContent="この曲をけす"},3000);return}
   delete b.dataset.sure;b.textContent="この曲をけす";
   if(cur.sample){toast("おためしの曲はけせないよ");return}
-  const id=cur.id;delete songs[id];saveLocal();
-  const l=list();l.length?open(l[0].id):open("sample");toast("けしたよ");
+  delSong(cur.id);
 });
 $("copyBtn").addEventListener("click",async()=>{
   const txt=(cur.title?cur.title+(cur.artist?" / "+cur.artist:"")+"\n\n":"")+cur.lines.map(l=>{const ch=[...l.t];let o="";const n=Math.max(ch.length,...Object.keys(l.c).map(k=>+k+1),0);for(let i=0;i<n;i++){if(l.c[i])o+="["+l.c[i]+"]";o+=ch[i]??" "}return o.trimEnd()}).join("\n");
@@ -457,7 +549,7 @@ function closeSheet(){$("sheet").hidden=true}
 $("findBtn").addEventListener("click",openSheet);
 $("sClose").addEventListener("click",closeSheet);
 $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();$("lSheet").hidden=true;$("cSheet").hidden=true}});
 $("keySave").addEventListener("click",()=>{const v=$("keyIn").value.trim();try{localStorage.setItem(KEY,v)}catch(e){}$("keyBox").open=false;toast("保存しました");$("sRes").innerHTML="";$("sQ").focus()});
 $("keyDel").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("keyIn").value="";toast("けしました")});
 let sTok=0,sQuery="",sNext="",sSeen=new Set(),sBusy=false;
@@ -497,9 +589,86 @@ $("sRes").addEventListener("click",e=>{
   changed();render();closeSheet();toast("動画を入れたよ");
 });
 
+// song list + delete
+function delSong(id){
+  const s0=songs[id];if(!s0)return;s0.deleted=true;s0.deletedAt=Date.now();saveLocal();
+  if(cur.id===id){const l=list();l.length?open(l[0].id):open("sample")}
+  renderSel();toast("けしたよ（「曲のリスト」の下から もどせるよ）");
+}
+const ymd=t=>{if(!t)return"";const d=new Date(t);return`${d.getMonth()+1}月${d.getDate()}日`};
+let askDel=null;
+function renderList(){
+  const l=list(),tr=Object.values(songs).filter(x=>x&&x.deleted).sort((a,b)=>(b.deletedAt||0)-(a.deletedAt||0));
+  const row=(x,trash)=>`<div class="lrow${x.id===cur.id?" cur":""}">${trash?`<span class="nm">${esc(x.title||"名前のない曲")}<small>けした日 ${ymd(x.deletedAt)}</small></span><button class="btn" data-a="restore" data-id="${esc(x.id)}">もどす</button><button class="btn del" data-a="purge" data-id="${esc(x.id)}">${askDel===x.id+"p"?"ほんとうに？":"かんぜんにけす"}</button>`
+   :`<button class="nm" data-a="open" data-id="${esc(x.id)}">${esc(x.title||"名前のない曲")}<small>${esc(x.artist||"")} ${ymd(x.updated)}</small></button>${askDel===x.id?`<button class="btn yes" data-a="yes" data-id="${esc(x.id)}">けす</button><button class="btn" data-a="no">やめる</button>`:`<button class="btn del" data-a="del" data-id="${esc(x.id)}" aria-label="${esc(x.title||"")} をけす">🗑 けす</button>`}`}</div>`;
+  $("lBody").innerHTML=(l.length?l.map(x=>row(x,false)).join(""):"<p>まだ曲がないよ。「＋ 新しい曲」でつくってね。</p>")+(tr.length?`<h3>けした曲</h3>`+tr.map(x=>row(x,true)).join(""):"");
+}
+$("listBtn").addEventListener("click",()=>{commitEdit();askDel=null;renderList();$("lSheet").hidden=false});
+$("lClose").addEventListener("click",()=>{$("lSheet").hidden=true});
+$("lSheet").addEventListener("click",e=>{
+  if(e.target.id==="lSheet"){$("lSheet").hidden=true;return}
+  const b=e.target.closest("[data-a]");if(!b)return;const id=b.dataset.id,a=b.dataset.a;
+  if(a==="open"){open(id);$("lSheet").hidden=true;return}
+  if(a==="del"){askDel=id}
+  if(a==="no"){askDel=null}
+  if(a==="yes"){askDel=null;delSong(id)}
+  if(a==="restore"){const x=songs[id];if(x){delete x.deleted;delete x.deletedAt;x.updated=Date.now();saveLocal();renderSel();toast("もどしたよ")}}
+  if(a==="purge"){if(askDel!==id+"p"){askDel=id+"p"}else{askDel=null;delete songs[id];saveLocal();toast("かんぜんにけしたよ")}}
+  renderList();
+});
+
+// other chord builder
+const ROOTS=["C","C#","D","Eb","E","F","F#","G","Ab","A","Bb","B"];
+const TYPES=[["","メジャー"],["m","m"],["7","7"],["m7","m7"],["maj7","maj7"],["6","6"],["sus4","sus4"],["7sus4","7sus4"],["dim","dim"],["aug","aug"],["add9","add9"],["m7-5","m7-5"],["9","9"],["dim7","dim7"],["sus2","sus2"],["m6","m6"]];
+let cRoot="C",cType="",cEditShape="";
+function cNameNow(){return $("cName").value.trim()}
+function renderChordSheet(){
+  const n=cNameNow();const m=/^([A-G][#b]?)(.*)$/.exec(n);
+  $("cRoots").innerHTML=ROOTS.map(r=>`<button data-r="${r}" class="${m&&m[1]===r?"on":""}">${r}</button>`).join("");
+  $("cTypes").innerHTML=TYPES.map(([t,l])=>`<button data-t="${esc(t)}" class="${m&&m[2]===t?"on":""}">${esc(l)}</button>`).join("");
+  const sh=shapeOf(n);
+  $("cDia").innerHTML=drawShape($("cEdit").hidden?sh.s:cEditShape,n,96)+`<b>${esc(n||"？")}</b>`;
+  $("cNote").textContent=!n?"音としゅるいをえらんでね":!parseChord(n)&&!sh.s?"このコードの おさえ方がわからないよ。「おさえ方をなおす」で入れられるよ":sh.k==="my"?"自分で入れた おさえ方だよ":sh.k==="auto"?"自動でさがした おさえ方だよ。ちがったら なおしてね":"";
+  $("cUse").disabled=!n;
+  $("cMine").innerHTML=MYCH.length?`<p class="clab">自分で足したコード（✕ でリストからはずす）</p><div class="keys">${MYCH.map(c=>`<button data-rm="${esc(c)}">${esc(c)} ✕</button>`).join("")}</div>`:"";
+  if(!$("cEdit").hidden)renderGrid();
+}
+function renderGrid(){
+  const f=[...(cEditShape||"0000")].map(Number);let h=["G","C","E","A"].map(x=>`<div class="s">${x}</div>`).join("");
+  for(let k=0;k<=5;k++)for(let i=0;i<4;i++)h+=`<button data-s="${i}" data-f="${k}" class="${f[i]===k?"on":""}" aria-label="${["G","C","E","A"][i]}げん ${k?k+"フレット":"おさえない"}">${k?"":"○"}</button>`;
+  $("cGrid").innerHTML=h;
+}
+function openChord(n){
+  $("cName").value=n||"";$("cEdit").hidden=true;$("cEditBtn").hidden=false;renderChordSheet();$("cSheet").hidden=false;
+}
+$("cClose").addEventListener("click",()=>{$("cSheet").hidden=true});
+$("cSheet").addEventListener("click",e=>{
+  if(e.target.id==="cSheet"){$("cSheet").hidden=true;return}
+  const b=e.target.closest("button");if(!b)return;
+  const m=/^([A-G][#b]?)(.*)$/.exec(cNameNow())||[0,"C",""];
+  if(b.dataset.r){$("cName").value=b.dataset.r+m[2];closeEdit()}
+  else if("t" in b.dataset){$("cName").value=m[1]+b.dataset.t;closeEdit()}
+  else if(b.dataset.s){const f=[...(cEditShape||"0000")];f[+b.dataset.s]=b.dataset.f;cEditShape=f.join("");}
+  else if(b.dataset.rm){MYCH=MYCH.filter(x=>x!==b.dataset.rm);saveMine();renderPal()}
+  else return;
+  renderChordSheet();
+});
+function closeEdit(){$("cEdit").hidden=true;$("cEditBtn").hidden=false}
+$("cName").addEventListener("input",()=>{closeEdit();renderChordSheet()});
+$("cEditBtn").addEventListener("click",()=>{if(!cNameNow()){toast("先にコードの名前をきめてね");return}cEditShape=shapeOf(cNameNow()).s||"0000";$("cEdit").hidden=false;$("cEditBtn").hidden=true;renderChordSheet()});
+$("cSaveShape").addEventListener("click",()=>{const n=cNameNow();if(!n)return;MYSHAPES[n]=cEditShape;saveMine();closeEdit();renderChordSheet();render();toast("おさえ方を保存したよ")});
+$("cResetShape").addEventListener("click",()=>{const n=cNameNow();delete MYSHAPES[n];saveMine();closeEdit();renderChordSheet();render();toast("元のおさえ方にもどしたよ")});
+$("cUse").addEventListener("click",()=>{
+  let n=cNameNow().replace(/^([a-g])/,x=>x.toUpperCase());if(!n)return;
+  if(!PAL.includes(n)&&!MYCH.includes(n)){MYCH.push(n);saveMine()}
+  $("cSheet").hidden=true;choose(n);toast("「"+n+"」をえらんだよ。かしの文字をタップしてね");
+});
+$("used").addEventListener("click",e=>{const f=e.target.closest("figure[data-c]");if(f&&!play)openChord(f.dataset.c)});
+$("used").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=e.target.closest("figure[data-c]");if(f&&!play)openChord(f.dataset.c)}});
+
 // backup
 $("expBtn").addEventListener("click",()=>{
-  const blob=new Blob([JSON.stringify({app:"ukenote",v:1,songs},null,1)],{type:"application/json"});
+  const blob=new Blob([JSON.stringify({app:"ukenote",v:2,songs,shapes:MYSHAPES,mych:MYCH},null,1)],{type:"application/json"});
   const d=new Date(),n=`ukulele-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
@@ -507,7 +676,9 @@ $("impIn").addEventListener("change",async e=>{
   const f=e.target.files[0];e.target.value="";if(!f)return;
   try{const o=JSON.parse(await f.text());const ss=o&&o.songs;if(!ss||typeof ss!=="object")throw 0;
     let n=0;for(const k in ss){const v=ss[k];if(v&&v.id&&Array.isArray(v.lines)&&(!songs[k]||(songs[k].updated||0)<(v.updated||0))){songs[k]=v;n++}}
-    saveLocal();renderSel();const l=list();if(cur.sample&&l.length)open(l[0].id);toast(n+" 曲もどしたよ")}
+    if(o.shapes&&typeof o.shapes==="object")for(const k in o.shapes)if(/^[0-9x]{4}$/.test(o.shapes[k]))MYSHAPES[k]=o.shapes[k];
+    if(Array.isArray(o.mych))o.mych.forEach(c=>{if(typeof c==="string"&&!MYCH.includes(c))MYCH.push(c)});saveMine();
+    saveLocal();renderSel();const l=list();if(cur.sample&&l.length)open(l[0].id);render();toast(n+" 曲もどしたよ")}
   catch(err){toast("読みこめなかったよ")}
 });
 
