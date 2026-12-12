@@ -144,6 +144,12 @@ body.novid .pl{position:static}
 .row.l{justify-content:flex-start}
 .bulkbox summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;color:var(--soft)}
 .bulkbox textarea{width:100%;min-height:150px;border-radius:12px;border:2px dashed var(--line);background:var(--card);padding:10px;margin:6px 0}
+.ichips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.ichips button{min-height:44px;min-width:50px;padding:0 10px;border-radius:10px;border:2px solid var(--wood);background:var(--card);color:var(--wood);font-weight:800;font-size:17px}
+.ichips button:active{background:var(--wood);color:#fff}
+.ichips .io{border-style:dashed}
+body.typing .pal{display:none}
+body.typing main{padding-bottom:40px}
 .tip{font-size:13px;color:var(--soft);margin:8px 0 0}
 .sample{display:inline-block;font-size:13px;background:var(--sel);padding:2px 10px;border-radius:99px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
@@ -290,6 +296,7 @@ body.play .pctl{display:flex}
 <div class="add">
 <div class="comp">
 <p class="addlab">① 下の「かし」に歌詞を書く　② コードがかわる文字のところで、下のコードボタンをおす<br>→ 上の「コード」の段の、その文字の真上にコードが入るよ</p>
+<div class="ichips" aria-label="コードボタン"></div>
 <div class="two">
 <label for="cmpC">コード</label><input id="cmpC" class="mono cl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="コードの段">
 <label for="cmpL">かし</label><input id="cmpL" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="かしの段" placeholder="ここに歌詞を書いてね">
@@ -472,7 +479,7 @@ function render(){
       const on=sel&&sel.l===li&&sel.i===i;
       cells+=`<button class="c${ch===undefined?" ph":""}${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
     }
-    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<div class="two ed"><label for="lnChord">コード</label><input id="lnChord" class="mono cl" value="${esc(toTwo(l).c)}" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="lnEdit">かし</label><input id="lnEdit" class="mono" value="${esc(l.t)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="cphint">かしの文字のところで コードボタンをおすと、真上に入るよ。コードの段は 直接書いてもOK</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
+    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<div class="ichips" aria-label="コードボタン"></div><div class="two ed"><label for="lnChord">コード</label><input id="lnChord" class="mono cl" value="${esc(toTwo(l).c)}" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="lnEdit">かし</label><input id="lnEdit" class="mono" value="${esc(l.t)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="cphint">かしの文字のところで コードボタンをおすと、真上に入るよ。コードの段は 直接書いてもOK</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
   }).join("");
   if(editLine>=0){const e=$("lnEdit");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
   renderPal();$("undoBtn").disabled=!hist.length;
@@ -481,6 +488,8 @@ function render(){
 function renderPal(){
   const extra=[...new Set(MYCH.concat(usedChords(),chosen?[chosen]:[]))].filter(c=>!PAL.includes(c));
   $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+"";$("eraseBtn").classList.toggle("cur",chosen==="");
+  const ih=PAL.concat(extra).map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button type="button" class="io" data-o="1">＋ ほか</button>`;
+  document.querySelectorAll(".ichips").forEach(e=>{if(e.innerHTML!==ih)e.innerHTML=ih});
   $("dia").innerHTML=chosen?diagram(chosen,40)+`<div style="font-weight:800">${esc(chosen)}</div>`:"";
   $("hint").textContent=edActive()?"書いているところに コードが入るよ":chosen?`「${chosen}」をえらんでいるよ。文字をタップでおける・もう一度でけせる`:"けしゴム：けしたいコードの文字をタップしてね";
 }
@@ -908,6 +917,24 @@ $("impIn").addEventListener("change",async e=>{
     saveLocal();renderSel();const l=list();if(cur.sample&&l.length)open(l[0].id);render();toast(n+" 曲もどしたよ")}
   catch(err){toast("読みこめなかったよ")}
 });
+
+// inline chord buttons next to the inputs (keyboard-safe)
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".ichips button");if(b&&edActive())e.preventDefault()},true);
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".ichips button");if(!b)return;
+  const ed=edActive()||(lastEd&&$(lastEd));
+  if(b.dataset.o){cSheetFromEd=!!ed;if(ed)ed.dataset.sel=ed.selectionStart??ed.value.length;openChord("");return}
+  if(!ed){toast("先に かしの段をタップしてね");return}
+  choose(b.dataset.c);chordInto(ed,b.dataset.c);
+});
+function keepVisible(){
+  const ed=edActive();if(!ed)return;const box=ed.closest(".comp")||ed.closest(".ln");if(!box)return;
+  const vv=window.visualViewport,vh=vv?vv.height:innerHeight,r=box.getBoundingClientRect(),top=r.top-8,bot=r.bottom+8-vh;
+  if(bot>0&&top-bot>=0)window.scrollBy(0,bot);else if(top<0)window.scrollBy(0,top);
+}
+document.addEventListener("focusin",e=>{if(EDS.includes(e.target.id)){document.body.classList.add("typing");setTimeout(keepVisible,350);setTimeout(keepVisible,800)}});
+document.addEventListener("focusout",()=>setTimeout(()=>{if(!edActive())document.body.classList.remove("typing")},120));
+if(window.visualViewport)window.visualViewport.addEventListener("resize",()=>setTimeout(keepVisible,50));
 
 // keep chord bar above the on-screen keyboard
 if(window.visualViewport){const vv=window.visualViewport;const fit=()=>{const off=Math.max(0,innerHeight-vv.height-vv.offsetTop);$("pal").style.bottom=off+"px";$("recbar").style.bottom=off+"px"};vv.addEventListener("resize",fit);vv.addEventListener("scroll",fit)}
