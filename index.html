@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ウクレレ コード譜ノート</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ウクレレノート">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
 <meta name="claude:search" content="ウクレレのコード譜を自分で書いて保存できるノートアプリ。歌詞の文字をタップしてコードを置き、ウクレレのコード表（押さえ方の図）を見ながら演奏モードで大きく表示・自動スクロールできる。YouTube動画をページ内で再生し、ゆっくり再生やくり返し（A-Bループ）で練習できる。行ごとに動画の時間を記録してタップで頭出しできる。子ども向けのやさしい見た目。ChordProやコード譜エディタに近い。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap" rel="stylesheet">
@@ -88,6 +95,39 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .cmine .keys button{position:relative}
 .used figure{cursor:pointer}
 @media(max-width:600px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.btn.song{flex:1 1 200px;justify-content:space-between;display:inline-flex;align-items:center;gap:6px;text-align:start;overflow:hidden;white-space:nowrap;font-size:17px;color:#1d2a33;background:#fff}
+.btn.song span{flex:1;overflow:hidden;text-overflow:ellipsis}
+.notice{background:#ffe7a6;color:#3a2a00;padding:10px max(16px,3vw);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.notice p{margin:0;flex:1 1 320px}
+.notice .btn{min-height:40px;background:#fff;color:#3a2a00}
+.info{margin-bottom:8px}
+.info summary{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 12px;border:2px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;list-style:none;font-weight:800;font-size:17px}
+.info summary::-webkit-details-marker{display:none}
+.info summary span:first-child{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.info .ed{font-size:14px;color:var(--wood);flex:none}
+.info[open] summary{margin-bottom:10px}
+.info[open] summary span:first-child{visibility:hidden}
+.pal .fix{display:flex;gap:6px;flex:none}
+.pal .chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}
+.ln.now{border-color:var(--pink);box-shadow:0 0 0 3px color-mix(in srgb,var(--pink) 35%,transparent)}
+body.play .ln.now{background:color-mix(in srgb,var(--pink) 12%,transparent);border-radius:12px;padding-inline:8px}
+.pc .rec{border-color:var(--wood);color:var(--wood)}
+body.play #recBtn,body.recording #recBtn{display:none}
+.recbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:#2b1a0e;color:#fff;padding:10px max(12px,2vw) max(12px,env(safe-area-inset-bottom))}
+.recbar p{margin:0 0 8px;font-size:15px}
+.recbar p b{font-size:19px}
+.rrow{display:flex;flex-wrap:wrap;gap:8px}
+.rrow .btn{min-height:52px}
+.rgo{flex:1 1 220px;font-size:20px}
+body.recording .pal{display:none}
+#followBtn.off{background:var(--card);color:var(--ink);border-color:var(--line)}
+@media(max-width:600px){.pal .in{flex-wrap:wrap}.pal .chips{order:3;flex:1 1 100%}.pal .hint{display:none}}
+header .save{display:none}
+body.novid .pl .vw{aspect-ratio:auto;height:64px;max-width:100%}
+body.novid .pl .vw p{font-size:14px}
+body.novid .pc{display:none}
+body.novid .pl{position:static}
+@media(max-width:700px){h1{font-size:24px;margin:0 0 8px}header{padding-top:10px;padding-bottom:12px}}
 .tip{font-size:13px;color:var(--soft);margin:8px 0 0}
 .sample{display:inline-block;font-size:13px;background:var(--sel);padding:2px 10px;border-radius:99px;margin-top:10px}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;align-items:center}
@@ -98,9 +138,9 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .lines{display:flex;flex-direction:column;gap:10px}
 .ln{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
 .cells{display:flex;flex-wrap:wrap;row-gap:4px}
-.c{display:inline-flex;flex-direction:column;align-items:center;border:0;background:none;padding:0 1px;min-width:1.15em;border-radius:6px}
+.c{display:inline-flex;flex-direction:column;align-items:center;border:0;background:none;padding:0 3px;min-width:1.3em;border-radius:6px}
 .c b{display:block;height:1.4em;font-size:15px;color:var(--wood);white-space:nowrap;font-weight:800}
-.c span{font-size:22px;line-height:1.3;min-height:1.3em}
+.c span{font-size:24px;line-height:1.3;min-height:1.3em}
 .c.sp span{color:var(--line)}
 .c.on{background:var(--sel)}
 .lact{display:flex;gap:6px;justify-content:flex-end;margin-top:4px}
@@ -181,22 +221,24 @@ body.play .pctl{display:flex}
 </svg>
 <h1>ウクレレ コード<ruby>譜<rt>ふ</rt></ruby>ノート</h1>
 <div class="bar">
-<select id="songSel" aria-label="曲をえらぶ"></select>
-<button class="btn" id="listBtn">📂 曲のリスト</button>
+<button class="btn song" id="listBtn" aria-label="曲のリストを開く">📂 <span id="curName"></span> ▾</button>
 <button class="btn pri" id="newBtn">＋ 新しい曲</button>
 <button class="btn ghost" id="modeBtn">▶ えんそう</button>
 </div>
 <p class="save" id="saveSt">書いた曲は この iPad の中にのこるよ</p>
 </header>
+<div class="notice" id="notice" hidden></div>
 
 <main>
 <div class="side">
+<details class="info" id="info"><summary><span id="infoSum"></span><span class="ed">✎ 曲のじょうほう</span></summary>
 <div class="meta">
 <div><label for="fTitle">曲名</label><input id="fTitle" autocomplete="off"></div>
 <div><label for="fArtist">歌う人</label><input id="fArtist" autocomplete="off"></div>
 <div class="full yt"><div><label for="fUrl">YouTube のリンク</label><input id="fUrl" inputmode="url" autocomplete="off" placeholder="https://youtu.be/..."></div></div>
 <div class="full ytb"><button class="btn pri" id="findBtn">🔍 YouTube でさがす</button><button class="btn" id="pasteBtn">📋 コピーしたリンクを入れる</button><a id="ytLink" class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube アプリで見る</a></div>
 </div>
+</details>
 <span class="sample" id="sampleTag" hidden>これはおためしの曲だよ。書きかえると自分の曲になるよ</span>
 <div class="pl" id="pl">
 <div class="vw"><div id="yt"></div><p id="ytMsg">YouTube のリンクをはりつけると、ここで動画が見られるよ</p></div>
@@ -206,6 +248,7 @@ body.play .pctl{display:flex}
 <button data-r="0.5">0.5倍</button><button data-r="0.75">0.75倍</button><button data-r="1" class="on">ふつう</button>
 <button id="aBtn">ここから</button><button id="bBtn">ここまで</button><button id="loopBtn">くり返し</button>
 <button id="foldBtn" aria-label="動画を小さくたたむ">たたむ</button>
+<button id="recBtn" class="rec">⏱ タイミングきろく</button>
 </div>
 </div>
 <details class="menu" id="menu"><summary>☰ メニュー</summary>
@@ -221,6 +264,7 @@ body.play .pctl{display:flex}
 </div>
 <div class="body">
 <div class="pctl tools">
+<button class="btn pri" id="followBtn" hidden>🎬 動画についていく</button>
 <button class="btn pri" id="scrollBtn">⇣ 自動スクロール</button>
 <label for="spd" style="font-size:14px">はやさ</label><input id="spd" type="range" min="1" max="10" value="3" style="width:120px">
 <button class="btn" id="zOut">文字 小</button><button class="btn" id="zIn">文字 大</button>
@@ -239,8 +283,13 @@ body.play .pctl{display:flex}
 <div class="in">
 <button class="chip x" id="undoBtn">↶ もどす</button>
 <div class="chips" id="chips"></div>
+<div class="fix"><button class="chip x" id="eraseBtn" data-c="">けしゴム</button><button class="chip x" id="otherOk">＋ ほか</button></div>
 <div class="dia" id="dia"></div>
 </div>
+</div>
+<div class="recbar" id="recbar" hidden>
+<p id="recInfo"></p>
+<div class="rrow"><button class="btn" id="recBack">↶ 1行もどる</button><button class="btn" id="recSkip">とばす</button><button class="btn pri rgo" id="recGo">この行がはじまった！</button><button class="btn" id="recEnd">おわる</button></div>
 </div>
 <div class="sheet" id="sheet" hidden>
 <div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sTitle">
@@ -294,10 +343,10 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const LS="ukenote.songs";
 
 function sampleSong(){return{id:"sample",sample:true,title:"うみのうた（おためし）",artist:"",url:"",updated:0,lines:[
-{t:"あおいうみに　かぜがふく",c:{0:"C",6:"Am"}},
-{t:"しろいくもが　ながれてく",c:{0:"F",6:"G7"}},
-{t:"ウクレレもって　うたおうよ",c:{0:"C",7:"Am"}},
-{t:"きょうもいいひ　ララララ",c:{0:"F",6:"G7",10:"C"}}]}}
+{t:"あおいうみに　かぜがふく",c:{0:"C",7:"Am"}},
+{t:"しろいくもが　ながれてく",c:{0:"F",7:"G7"}},
+{t:"ウクレレもって　うたおうよ",c:{0:"C",8:"Am"}},
+{t:"きょうもいいひ　ララララ",c:{0:"F",8:"G7",11:"C"}}]}}
 
 let songs={},cur=null,sel=null,editLine=-1,hist=[],chosen="C";
 let db=null,uidUser=null,saving={},pend={};
@@ -376,11 +425,7 @@ function queueSave(s){
 }
 
 function list(){return Object.values(songs).filter(s=>s&&!s.deleted).sort((a,b)=>(b.updated||0)-(a.updated||0))}
-function renderSel(){
-  const l=list();const opts=(cur&&cur.sample?[cur]:[]).concat(l);
-  $("songSel").innerHTML=opts.map(s=>`<option value="${esc(s.id)}">${esc(s.title||"名前のない曲")}</option>`).join("");
-  if(cur)$("songSel").value=cur.id;
-}
+function renderSel(){if(cur)$("curName").textContent=cur.title||"名前のない曲"}
 
 function usedChords(){const u=[];cur.lines.forEach(l=>Object.keys(l.c).sort((a,b)=>a-b).forEach(k=>{if(!u.includes(l.c[k]))u.push(l.c[k])}));return u}
 
@@ -389,7 +434,8 @@ function render(){
   const u=(cur.url||"").trim();
   $("ytLink").href=/^https:\/\//.test(u)?u:"https://www.youtube.com/results?search_query="+encodeURIComponent("ガズレレ "+(cur.title||""));
   $("ytLink").hidden=!vid(u);
-  $("sampleTag").hidden=!cur.sample;syncVideo();
+  $("infoSum").textContent="🎵 "+(cur.title||"名前のない曲")+(cur.artist?" ／ "+cur.artist:"")+(cur.sample?"：書きかえると自分の曲になるよ":vid(cur.url)?"":"（動画なし）");
+  $("sampleTag").hidden=true;document.body.classList.toggle("novid",!vid(cur.url));syncVideo();updFollow();
   $("used").innerHTML=usedChords().map(c=>`<figure data-c="${esc(c)}" role="button" tabindex="0" aria-label="${esc(c)} のおさえ方を見る">${diagram(c,44)}<figcaption>${esc(c)}</figcaption></figure>`).join("");
   $("lines").innerHTML=cur.lines.map((l,li)=>{
     const chars=[...l.t];const n=Math.max(chars.length,8,...Object.keys(l.c).map(k=>+k+1));
@@ -399,7 +445,7 @@ function render(){
       const on=sel&&sel.l===li&&sel.i===i;
       cells+=`<button class="c${ch===undefined?" ph":""}${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
     }
-    return`<div class="ln"><div class="cells">${cells}</div>${editLine===li?`<input id="lnEdit" value="${esc(l.t)}" aria-label="かしをなおす">`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
+    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<input id="lnEdit" value="${esc(l.t)}" aria-label="かしをなおす">`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
   }).join("");
   if(editLine>=0){const e=$("lnEdit");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
   renderPal();$("undoBtn").disabled=!hist.length;
@@ -407,9 +453,9 @@ function render(){
 
 function renderPal(){
   const extra=[...new Set(MYCH.concat(usedChords(),chosen?[chosen]:[]))].filter(c=>!PAL.includes(c));
-  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button class="chip x${chosen===""?" cur":""}" data-c="">けしゴム</button><button class="chip x" id="otherOk">＋ ほかのコード</button>`;
+  $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+"";$("eraseBtn").classList.toggle("cur",chosen==="");
   $("dia").innerHTML=chosen?diagram(chosen,40)+`<div style="font-weight:800">${esc(chosen)}</div>`:"";
-  $("hint").textContent=chosen?`「${chosen}」をえらんでいるよ。かしの文字をタップするとおけるよ（もう一度タップでけせる）`:"けしゴム：けしたいコードの文字をタップしてね";
+  $("hint").textContent=chosen?`「${chosen}」をえらんでいるよ。文字をタップでおける・もう一度でけせる`:"けしゴム：けしたいコードの文字をタップしてね";
 }
 
 function choose(c){chosen=c;renderPal()}
@@ -422,8 +468,9 @@ function tapCell(li,i){
 
 function open(id){
   if(id==="sample"){cur=sampleSong()}else cur=JSON.parse(JSON.stringify(songs[id]));
-  sel=null;editLine=-1;hist=[];render();renderSel();
+  sel=null;editLine=-1;hist=[];nowIdx=-1;$("info").open=needInfo();render();renderSel();
 }
+function needInfo(){return !cur.sample&&(!cur.title||/^新しい曲/.test(cur.title)||!vid(cur.url))}
 
 function fmt(t){t=Math.max(0,Math.floor(t));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
 function vid(u){u=(u||"").trim();const m=/(?:youtu\.be\/|[?&]v=|\/(?:shorts|embed|live|v)\/)([\w-]{11})/.exec(u);return m?m[1]:(/^[\w-]{11}$/.test(u)?u:"")}
@@ -442,9 +489,19 @@ $("lines").addEventListener("click",e=>{
   if(a==="ins"){snapshot();cur.lines.splice(li+1,0,{t:"",c:{}});editLine=li+1;sel=null;changed();render()}
   if(a==="del"){snapshot();cur.lines.splice(li,1);sel=null;editLine=-1;changed();render();toast("行をけしたよ（もどすで元にもどせる）")}
 });
+function remap(o,n,c){
+  const a=[...o],b=[...n];let p=0;while(p<a.length&&p<b.length&&a[p]===b[p])p++;
+  let q=0;while(q<a.length-p&&q<b.length-p&&a[a.length-1-q]===b[b.length-1-q])q++;
+  const d=b.length-a.length,out={},mid=b.length-q-p;
+  Object.keys(c).map(Number).sort((x,y)=>x-y).forEach(i=>{
+    let j=i<p?i:i>=a.length-q?i+d:p+Math.min(i-p,Math.max(0,mid-1));
+    j=Math.max(0,j);if(out[j]==null)out[j]=c[i];
+  });
+  return out;
+}
 function commitEdit(){
   const e=$("lnEdit");if(editLine<0||!e)return;
-  const l=cur.lines[editLine];if(l&&e.value!==l.t){snapshot();l.t=e.value;changed()}
+  const l=cur.lines[editLine];if(l&&e.value!==l.t){snapshot();l.c=remap(l.t,e.value,l.c);l.t=e.value;changed()}
   editLine=-1;
 }
 $("lines").addEventListener("keydown",e=>{if(e.target.id==="lnEdit"&&e.key==="Enter"&&!e.isComposing){commitEdit();render()}});
@@ -460,8 +517,7 @@ function setUrl(v){v=(v||"").trim();if(cur.url===v)return;snapshot();cur.url=v;c
 for(const [id,k] of [["fTitle","title"],["fArtist","artist"],["fUrl","url"]]){
   $(id).addEventListener("change",()=>{const v=$(id).value;if(cur[k]===v)return;snapshot();cur[k]=v;changed();render()});
 }
-$("songSel").addEventListener("change",e=>{commitEdit();open(e.target.value)});
-$("newBtn").addEventListener("click",()=>{commitEdit();cur={id:uid(),title:"新しい曲",artist:"",url:"",updated:Date.now(),lines:[{t:"",c:{}}]};songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;hist=[];render();renderSel();$("fTitle").focus();$("fTitle").select()});
+$("newBtn").addEventListener("click",()=>{commitEdit();let nn="新しい曲",k=2;const ts=new Set(list().map(x=>x.title));while(ts.has(nn))nn="新しい曲 "+k++;cur={id:uid(),title:nn,artist:"",url:"",updated:Date.now(),lines:[{t:"",c:{}}]};songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;hist=[];$("info").open=true;render();renderSel();$("fTitle").focus();$("fTitle").select()});
 $("undoBtn").addEventListener("click",()=>{if(!hist.length)return;const p=JSON.parse(hist.pop());const wasId=cur.id;cur=p;if(cur.sample){cur.sample=false;cur.id=wasId}cur.updated=Date.now();songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;render();renderSel()});
 function tr(n){snapshot();cur.lines.forEach(l=>{for(const k in l.c)l.c[k]=transpose(l.c[k],n)});chosen=transpose(chosen,n);changed();render();toast("キーを "+(n>0?"上げ":"下げ")+"たよ")}
 $("tUp").addEventListener("click",()=>tr(1));$("tDown").addEventListener("click",()=>tr(-1));
@@ -480,12 +536,12 @@ $("copyBtn").addEventListener("click",async()=>{
 });
 
 // play mode
-function setPlay(p){play=p;commitEdit();sel=null;document.body.classList.toggle("play",p);$("modeBtn").textContent=p?"✎ 書く":"▶ えんそう";if(!p)stopScroll();render();window.scrollTo(0,0)}
+function setPlay(p){play=p;nowIdx=-1;commitEdit();sel=null;document.body.classList.toggle("play",p);$("modeBtn").textContent=p?"✎ 書く":"▶ えんそう";if(!p)stopScroll();render();window.scrollTo(0,0)}
 $("modeBtn").addEventListener("click",()=>setPlay(!play));
 let raf=0,acc=0,last=0;
 function step(t){if(!scrolling)return;if(last){acc+=(t-last)*(+$("spd").value)*0.012;const d=Math.floor(acc);if(d){window.scrollBy(0,d);acc-=d}}last=t;raf=requestAnimationFrame(step)}
 function stopScroll(){scrolling=false;cancelAnimationFrame(raf);last=0;$("scrollBtn").textContent="⇣ 自動スクロール"}
-$("scrollBtn").addEventListener("click",()=>{if(scrolling)return stopScroll();scrolling=true;last=0;$("scrollBtn").textContent="■ とめる";raf=requestAnimationFrame(step)});
+$("scrollBtn").addEventListener("click",()=>{if(scrolling)return stopScroll();if(follow&&hasTimes()){follow=false;updFollow()}scrolling=true;last=0;$("scrollBtn").textContent="■ とめる";raf=requestAnimationFrame(step)});
 $("zIn").addEventListener("click",()=>{zoom=Math.min(2.4,zoom+0.15);document.body.style.setProperty("--z",zoom)});
 $("zOut").addEventListener("click",()=>{zoom=Math.max(0.8,zoom-0.15);document.body.style.setProperty("--z",zoom)});
 
@@ -589,6 +645,70 @@ $("sRes").addEventListener("click",e=>{
   changed();render();closeSheet();toast("動画を入れたよ");
 });
 
+// follow video
+let nowIdx=-1,follow=true;
+function lineTimes(){
+  const t=cur.lines.map(l=>l.s!=null?+l.s:null);
+  for(let i=0;i<t.length;i++)if(t[i]==null){let a=i-1;while(a>=0&&t[a]==null)a--;let b=i+1;while(b<t.length&&cur.lines[b].s==null)b++;
+    if(a>=0&&b<t.length&&cur.lines[a].s!=null&&cur.lines[b].s!=null){const ta=+cur.lines[a].s,tb=+cur.lines[b].s;t[i]=ta+(tb-ta)*(i-a)/(b-a)}}
+  return t;
+}
+function hasTimes(){return cur.lines.some(l=>l.s!=null)}
+function updFollow(){const h=hasTimes();$("followBtn").hidden=!h;$("followBtn").classList.toggle("off",!follow);$("followBtn").textContent=follow?"🎬 動画についていく":"🎬 ついていかない"}
+$("followBtn").addEventListener("click",()=>{follow=!follow;updFollow();if(follow)stopScroll()});
+function setNow(i,scroll){
+  if(i===nowIdx)return;nowIdx=i;
+  document.querySelectorAll(".ln.now").forEach(e=>e.classList.remove("now"));
+  const el=document.querySelector(`.ln[data-ln="${i}"]`);if(!el)return;el.classList.add("now");
+  if(scroll){const r=el.getBoundingClientRect(),pe=$("pl"),pb=getComputedStyle(pe).position==="sticky"?pe.getBoundingClientRect().bottom:0,top=Math.max(pb,0)+16,bot=innerHeight-(recOn?$("recbar").offsetHeight:play?20:110);
+    if(r.top<top||r.bottom>bot)window.scrollBy({top:r.top-top,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+}
+setInterval(()=>{
+  if(!ready||!player||!cur||recOn)return;let st;try{st=player.getPlayerState()}catch(e){return}
+  if(st!==1||!hasTimes())return;
+  const t=player.getCurrentTime(),ts=lineTimes();let k=-1;
+  for(let i=0;i<ts.length;i++)if(ts[i]!=null&&ts[i]<=t+0.2)k=i;
+  setNow(k,play&&follow&&!scrolling);
+},250);
+
+// timing record mode
+let recOn=false,recIdx=0;
+function recPaint(){
+  const l=cur.lines[recIdx];
+  $("recInfo").innerHTML=l?`${recIdx+1} / ${cur.lines.length} 行目：<b>${esc(l.t||"（コードだけの行）")}</b><br>動画を再生して、この行の歌がはじまったら下のボタンをおしてね`:"さいごの行までおわったよ！";
+  $("recGo").disabled=!l;$("recSkip").disabled=!l;setNow(-1);if(l)setNow(recIdx,true);
+}
+function recStart(){
+  if(!ready||!player){toast("先に YouTube のリンクを入れてね");return}
+  if(play)setPlay(false);commitEdit();snapshot();recOn=true;recIdx=0;document.body.classList.add("recording");$("recbar").hidden=false;
+  try{player.seekTo(0,true);player.playVideo()}catch(e){}
+  recPaint();
+}
+function recStop(){recOn=false;document.body.classList.remove("recording");$("recbar").hidden=true;setNow(-1);changed();render();toast("タイミングをきろくしたよ。「えんそう」で動画についていくよ")}
+$("recBtn").addEventListener("click",e=>{e.stopPropagation();recStart()});
+$("recGo").addEventListener("click",()=>{const l=cur.lines[recIdx];if(!l)return;l.s=Math.max(0,player.getCurrentTime()-0.3);recIdx++;
+  const el=document.querySelector(`.ln[data-ln="${recIdx-1}"] .lact`);if(el)el.insertAdjacentHTML("afterbegin",`<button class="tm" disabled>▶ ${fmt(l.s)}</button>`);
+  if(recIdx>=cur.lines.length){recPaint();setTimeout(recStop,600)}else recPaint()});
+$("recSkip").addEventListener("click",()=>{recIdx++;recIdx>=cur.lines.length?recStop():recPaint()});
+$("recBack").addEventListener("click",()=>{if(recIdx>0){recIdx--;const l=cur.lines[recIdx];if(l&&l.s!=null){try{player.seekTo(Math.max(0,l.s-2),true)}catch(e){}}delete cur.lines[recIdx].s}recPaint()});
+$("recEnd").addEventListener("click",recStop);
+
+// storage safety
+const LB="ukenote.lastBackup";
+function isStandalone(){return navigator.standalone===true||matchMedia("(display-mode: standalone)").matches}
+function isApple(){return /iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1)}
+function showNotice(){
+  const n=$("notice");let lb=0;try{lb=+localStorage.getItem(LB)||0}catch(e){}
+  const cnt=list().length,days=(Date.now()-lb)/864e5;let h="";let off=0;try{off=+localStorage.getItem("ukenote.noticeOff")||0}catch(e){}
+  if(Date.now()-off<3*864e5){n.hidden=true;return}
+  if(isApple()&&!isStandalone())h=`<p><b>おうちの人へ：</b>Safari のタブで使っていると、7日間ひらかないと書いた曲が消えることがあります。共有ボタン →「ホーム画面に追加」から開くと消えません。</p>`;
+  else if(cnt>=1&&days>14)h=`<p>${lb?"さいごのバックアップから 2週間 たったよ。":"まだバックアップをとっていないよ。"}ときどき バックアップをとっておくと あんしんだよ。</p><button class="btn" id="nBack">バックアップをとる</button>`;
+  if(!h){n.hidden=true;return}
+  n.innerHTML=h+`<button class="btn" id="nClose">とじる</button>`;n.hidden=false;
+}
+$("notice").addEventListener("click",e=>{if(e.target.id==="nClose"){$("notice").hidden=true;try{localStorage.setItem("ukenote.noticeOff",String(Date.now()))}catch(x){}}if(e.target.id==="nBack"){$("expBtn").click();$("notice").hidden=true}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+
 // song list + delete
 function delSong(id){
   const s0=songs[id];if(!s0)return;s0.deleted=true;s0.deletedAt=Date.now();saveLocal();
@@ -670,6 +790,7 @@ $("used").addEventListener("keydown",e=>{if(e.key==="Enter"){const f=e.target.cl
 $("expBtn").addEventListener("click",()=>{
   const blob=new Blob([JSON.stringify({app:"ukenote",v:2,songs,shapes:MYSHAPES,mych:MYCH},null,1)],{type:"application/json"});
   const d=new Date(),n=`ukulele-backup-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}.json`;
+  try{localStorage.setItem(LB,String(Date.now()))}catch(e){}
   const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=n;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 });
 $("impIn").addEventListener("change",async e=>{
@@ -683,7 +804,7 @@ $("impIn").addEventListener("change",async e=>{
 });
 
 // start
-loadLocal();
+loadLocal();setTimeout(showNotice,800);
 {const l=list();l.length?open(l[0].id):open("sample")}
 
 }
