@@ -52,6 +52,7 @@ main{max-width:900px;margin:0 auto;padding:16px max(16px,3vw)}
 .sres button{display:grid;grid-template-columns:140px minmax(0,1fr);gap:12px;align-items:center;text-align:start;border:2px solid var(--line);background:var(--card);border-radius:12px;padding:8px}
 .sres img{width:140px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#0002}
 .sres b{display:block;font-size:16px;line-height:1.35}
+.sres .more{display:flex;justify-content:center;min-height:50px;font-size:16px;border-color:var(--wood)}
 .sres small{color:var(--soft);font-size:13px}
 .sres p{margin:6px 0;color:var(--soft)}
 .keybox{margin-top:16px;font-size:14px;color:var(--soft)}
@@ -459,23 +460,37 @@ $("sheet").addEventListener("click",e=>{if(e.target.id==="sheet")closeSheet()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
 $("keySave").addEventListener("click",()=>{const v=$("keyIn").value.trim();try{localStorage.setItem(KEY,v)}catch(e){}$("keyBox").open=false;toast("保存しました");$("sRes").innerHTML="";$("sQ").focus()});
 $("keyDel").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("keyIn").value="";toast("けしました")});
-let sTok=0;
-$("sForm").addEventListener("submit",async e=>{
-  e.preventDefault();const q=$("sQ").value.trim();const k=getKey();
-  if(!q)return;if(!k){$("keyBox").open=true;return}
-  const tok=++sTok;$("sRes").innerHTML="<p>さがしているよ…</p>";
+let sTok=0,sQuery="",sNext="",sSeen=new Set(),sBusy=false;
+const dec=t=>{const x=document.createElement("textarea");x.innerHTML=t;return x.value};
+async function runSearch(more){
+  const k=getKey();if(!k){$("keyBox").open=true;return}
+  if(sBusy)return;sBusy=true;
+  const tok=more?sTok:++sTok;
+  const box=$("sRes");
+  if(!more){sNext="";sSeen=new Set();box.innerHTML="<p>さがしているよ…</p>"}
+  else{const m=$("sMore");if(m){m.disabled=true;m.textContent="さがしているよ…"}}
   try{
-    const u="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12&safeSearch=strict&regionCode=JP&relevanceLanguage=ja&q="+encodeURIComponent(q)+"&key="+encodeURIComponent(k);
+    const u="https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=25&safeSearch=strict&regionCode=JP&relevanceLanguage=ja&q="+encodeURIComponent(sQuery)+(more&&sNext?"&pageToken="+encodeURIComponent(sNext):"")+"&key="+encodeURIComponent(k);
     const r=await fetch(u);const d=await r.json();if(tok!==sTok)return;
-    if(!r.ok)throw new Error((d.error&&d.error.message)||r.status);
-    const items=(d.items||[]).filter(x=>x.id&&x.id.videoId);
-    if(!items.length){$("sRes").innerHTML="<p>見つからなかったよ。ことばをかえてみてね。</p>";return}
-    const dec=t=>{const x=document.createElement("textarea");x.innerHTML=t;return x.value};
-    $("sRes").innerHTML=items.map(x=>{const sn=x.snippet||{};const th=((sn.thumbnails||{}).medium||(sn.thumbnails||{}).default||{}).url||"";
-      return`<button type="button" data-v="${esc(x.id.videoId)}" data-t="${esc(dec(sn.title||""))}">${/^https:\/\//.test(th)?`<img src="${esc(th)}" alt="" loading="lazy">`:"<span></span>"}<span><b>${esc(dec(sn.title||""))}</b><small>${esc(dec(sn.channelTitle||""))}</small></span></button>`}).join("");
-  }catch(err){if(tok===sTok)$("sRes").innerHTML=`<p>さがせなかったよ。おうちの人に見てもらってね。<br><small>${esc(err.message)}</small></p>`}
-});
+    if(!r.ok){const why=((d.error||{}).errors||[{}])[0].reason||"";throw new Error(why==="quotaExceeded"?"quota":((d.error&&d.error.message)||r.status))}
+    sNext=d.nextPageToken||"";
+    const items=(d.items||[]).filter(x=>x.id&&x.id.videoId&&!sSeen.has(x.id.videoId));
+    items.forEach(x=>sSeen.add(x.id.videoId));
+    if(!more)box.innerHTML="";
+    $("sMore")?.remove();
+    if(!items.length&&!sSeen.size){box.innerHTML="<p>見つからなかったよ。ことばをかえてみてね。</p>";return}
+    box.insertAdjacentHTML("beforeend",items.map(x=>{const sn=x.snippet||{};const th=((sn.thumbnails||{}).medium||(sn.thumbnails||{}).default||{}).url||"";
+      return`<button type="button" data-v="${esc(x.id.videoId)}" data-t="${esc(dec(sn.title||""))}">${/^https:\/\//.test(th)?`<img src="${esc(th)}" alt="" loading="lazy">`:"<span></span>"}<span><b>${esc(dec(sn.title||""))}</b><small>${esc(dec(sn.channelTitle||""))}</small></span></button>`}).join(""));
+    box.insertAdjacentHTML("beforeend",sNext?`<button type="button" class="btn more" id="sMore">もっと見る（いま ${sSeen.size} こ）</button>`:`<p>これでぜんぶだよ（${sSeen.size} こ）。ことばをかえると、ほかの動画も出るよ。</p>`);
+  }catch(err){
+    if(tok!==sTok)return;
+    const msg=err.message==="quota"?"今日はもう さがせる回数をこえちゃった。あしたまた ためしてね。":"さがせなかったよ。おうちの人に見てもらってね。<br><small>"+esc(err.message)+"</small>";
+    if(more){$("sMore")?.remove();box.insertAdjacentHTML("beforeend",`<p>${msg}</p>`)}else box.innerHTML=`<p>${msg}</p>`;
+  }finally{sBusy=false}
+}
+$("sForm").addEventListener("submit",e=>{e.preventDefault();const q=$("sQ").value.trim();if(!q)return;sQuery=q;$("sQ").blur();runSearch(false)});
 $("sRes").addEventListener("click",e=>{
+  if(e.target.closest("#sMore")){runSearch(true);return}
   const b=e.target.closest("button[data-v]");if(!b)return;
   snapshot();cur.url="https://youtu.be/"+b.dataset.v;
   if(!cur.title||cur.title==="新しい曲")cur.title=b.dataset.t.replace(/[【\[].*?[】\]]/g,"").trim().slice(0,40)||b.dataset.t.slice(0,40);
