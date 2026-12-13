@@ -641,7 +641,7 @@ function setUrl(v){v=(v||"").trim();if(cur.url===v)return;snapshot();cur.url=v;c
 for(const [id,k] of [["fTitle","title"],["fArtist","artist"],["fUrl","url"]]){
   $(id).addEventListener("change",()=>{const v=$(id).value;if(cur[k]===v)return;snapshot();cur[k]=v;changed();render()});
 }
-$("newBtn").addEventListener("click",()=>{commitEdit();let nn="新しい曲",k=2;const ts=new Set(list().map(x=>x.title));while(ts.has(nn))nn="新しい曲 "+k++;cur={id:uid(),title:nn,artist:"",url:"",updated:Date.now(),lines:[{t:"",c:{}}]};songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;hist=[];$("info").open=true;render();renderSel();$("fTitle").focus();$("fTitle").select()});
+$("newBtn").addEventListener("click",()=>{commitEdit();let nn="新しい曲",k=2;const ts=new Set(list().map(x=>x.title));while(ts.has(nn))nn="新しい曲 "+k++;cur={id:uid(),title:nn,artist:"",url:"",updated:Date.now(),lines:[]};songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;hist=[];$("info").open=true;render();renderSel();$("fTitle").focus();$("fTitle").select()});
 $("undoBtn").addEventListener("click",()=>{if(!hist.length)return;const p=JSON.parse(hist.pop());const wasId=cur.id;cur=p;if(cur.sample){cur.sample=false;cur.id=wasId}cur.updated=Date.now();songs[cur.id]=cur;saveLocal();queueSave(cur);sel=null;editLine=-1;render();renderSel()});
 function tr(n){snapshot();cur.lines.forEach(l=>{for(const k in l.c)l.c[k]=transpose(l.c[k],n)});chosen=transpose(chosen,n);changed();render();toast("キーを "+(n>0?"上げ":"下げ")+"たよ")}
 $("tUp").addEventListener("click",()=>tr(1));$("tDown").addEventListener("click",()=>tr(-1));
