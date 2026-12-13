@@ -219,7 +219,7 @@ body.play .ln{border-color:transparent;background:none;padding:2px 0}
 body.play .c{cursor:default}
 body.play .c span{font-size:calc(22px*var(--z,1.3))}
 body.play .c b{font-size:calc(15px*var(--z,1.3))}
-body.play .c.ph span{visibility:hidden}body.play .c.tail{display:none}
+body.play #lines{padding-bottom:70vh}body.play .c.ph span{visibility:hidden}body.play .c.tail{display:none}
 .pctl{display:none}
 body.play .pctl{display:flex}
 @media(min-width:900px) and (orientation:landscape){
@@ -691,13 +691,17 @@ let raf=0,acc=0,last=0;
 let scT=0;
 function topLim(){const pe=$("pl");return(getComputedStyle(pe).position==="sticky"?Math.max(pe.getBoundingClientRect().bottom,0):0)+8}
 function smooth(){return matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"}
+function rowTops(){
+  const ys=[];document.querySelectorAll("#lines .ln").forEach(l=>{const it=l.classList.contains("sec")?[l]:l.querySelectorAll(".cells > .c:not(.tail)");
+    it.forEach(e=>{const t=e.getBoundingClientRect().top;if(!ys.some(y=>Math.abs(y-t)<6))ys.push(t)})});
+  return ys.sort((a,b)=>a-b);
+}
 function scrollTick(first){
-  if(!scrolling)return;const lim=topLim(),ls=[...document.querySelectorAll("#lines .ln")];
-  const cu=ls.find(e=>e.getBoundingClientRect().bottom>lim+4);if(!cu)return stopScroll();
-  if(first&&cu.getBoundingClientRect().top<lim-2){window.scrollBy({top:cu.getBoundingClientRect().top-lim,behavior:smooth()});scT=setTimeout(()=>scrollTick(),500);return}
-  const nx=ls[ls.indexOf(cu)+1];if(!nx)return stopScroll();
-  const h=nx.getBoundingClientRect().top-cu.getBoundingClientRect().top,ms=Math.max(700,h/((+$("spd").value)*0.012));
-  scT=setTimeout(()=>{if(!scrolling)return;const y=scrollY;window.scrollBy({top:nx.getBoundingClientRect().top-topLim(),behavior:smooth()});
+  if(!scrolling)return;const lim=topLim(),ys=rowTops();
+  if(first){const t=ys.find(y=>y>=lim-3);if(t!=null&&t-lim>4){window.scrollBy({top:t-lim,behavior:smooth()});scT=setTimeout(()=>scrollTick(),700);return}}
+  const nx=ys.find(y=>y>lim+6);if(nx==null)return stopScroll();
+  const ms=Math.max(500,(nx-lim)/((+$("spd").value)*0.012));
+  scT=setTimeout(()=>{if(!scrolling)return;const y=scrollY,t=rowTops().find(v=>v>topLim()+6);if(t==null)return stopScroll();window.scrollBy({top:t-topLim(),behavior:smooth()});
     scT=setTimeout(()=>{if(!scrolling)return;if(Math.abs(scrollY-y)<2)return stopScroll();scrollTick()},600)},ms);
 }
 function stopScroll(){scrolling=false;cancelAnimationFrame(raf);clearTimeout(scT);last=0;$("scrollBtn").textContent="⇣ 自動スクロール"}
