@@ -214,14 +214,14 @@ body.play header{padding-block:8px}
 body.play header h1,body.play header .save,body.play header svg.deco{display:none}
 body.play .pal,body.play .lact button:not(.tm),body.play .add,body.play .meta,body.play .menu,body.play .sample{display:none!important}
 body.play .pl .vw{max-width:min(100%,calc(22vh*16/9))}
-body.play .used{gap:6px;position:sticky;top:var(--uTop,0px);z-index:3;background:var(--bg);margin:0;padding:6px 0;box-shadow:0 6px 8px -6px #0003}body.play .used svg{width:34px;height:auto}body.play .used figure{padding:4px 6px 2px}
+body.play .used{gap:6px;position:sticky;top:calc(var(--uTop,0px) + var(--cTop,0px));z-index:3;background:var(--bg);margin:0;padding:6px 0;box-shadow:0 6px 8px -6px #0003}body.play .used svg{width:34px;height:auto}body.play .used figure{padding:4px 6px 2px}
 body.play .ln{border-color:transparent;background:none;padding:2px 0}
 body.play .c{cursor:default}
 body.play .c span{font-size:calc(22px*var(--z,1.3))}
 body.play .c b{font-size:calc(15px*var(--z,1.3))}
 body.play .c.ph span{visibility:hidden}body.play .c.tail{display:none}
 .pctl{display:none}
-body.play .pctl{display:flex}
+body.play .pctl{display:flex;position:sticky;top:var(--uTop,0px);z-index:4;background:var(--bg);margin:0;padding:6px 0}
 @media(min-width:900px) and (orientation:landscape){
  main{max-width:1500px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px;align-items:start}
  .side{display:flex;flex-direction:column;position:sticky;top:0;max-height:calc(100vh - 110px);overflow:auto;padding-top:8px}
@@ -685,8 +685,8 @@ $("copyBtn").addEventListener("click",async()=>{
 
 // play mode
 // keep the chord pictures visible below the (sticky) video while scrolling
-function setUTop(){const pe=$("pl");document.body.style.setProperty("--uTop",(getComputedStyle(pe).position==="sticky"?pe.offsetHeight:0)+"px")}
-addEventListener("resize",setUTop);if(window.ResizeObserver)new ResizeObserver(setUTop).observe($("pl"));
+function setUTop(){const pe=$("pl"),pc=document.querySelector(".pctl");document.body.style.setProperty("--uTop",(getComputedStyle(pe).position==="sticky"?pe.offsetHeight:0)+"px");document.body.style.setProperty("--cTop",(pc?pc.offsetHeight:0)+"px")}
+addEventListener("resize",setUTop);if(window.ResizeObserver){const ro=new ResizeObserver(setUTop);ro.observe($("pl"));ro.observe(document.querySelector(".pctl"))}
 function setPlay(p){play=p;nowIdx=-1;commitEdit();sel=null;document.body.classList.toggle("play",p);$("modeBtn").textContent=p?"✎ 書く":"▶ えんそう";if(!p)stopScroll();render();window.scrollTo(0,0)}
 $("modeBtn").addEventListener("click",()=>setPlay(!play));
 let raf=0,acc=0,last=0;
@@ -811,7 +811,7 @@ function setNow(i,scroll){
   if(i===nowIdx)return;nowIdx=i;
   document.querySelectorAll(".ln.now").forEach(e=>e.classList.remove("now"));
   const el=document.querySelector(`.ln[data-ln="${i}"]`);if(!el)return;el.classList.add("now");
-  if(scroll){const r=el.getBoundingClientRect(),pe=$("pl"),pb=getComputedStyle(pe).position==="sticky"?pe.getBoundingClientRect().bottom:0,top=Math.max(pb,0)+16+(play?$("used").offsetHeight:0),bot=innerHeight-(recOn?$("recbar").offsetHeight:play?20:110);
+  if(scroll){const r=el.getBoundingClientRect(),pe=$("pl"),pb=getComputedStyle(pe).position==="sticky"?pe.getBoundingClientRect().bottom:0,top=Math.max(pb,0)+16+(play?$("used").offsetHeight+document.querySelector(".pctl").offsetHeight:0),bot=innerHeight-(recOn?$("recbar").offsetHeight:play?20:110);
     if(r.top<top||r.bottom>bot)window.scrollBy({top:r.top-top,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
 }
 setInterval(()=>{
