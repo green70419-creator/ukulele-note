@@ -161,7 +161,7 @@ body.typing main{padding-bottom:40px}
 .ln{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px}
 .cells{display:flex;flex-wrap:wrap;row-gap:4px}
 .c{display:inline-flex;flex-direction:column;align-items:center;border:0;background:none;padding:0 3px;min-width:1.3em;border-radius:6px}
-.kbar{display:inline-block;width:3px;align-self:stretch;background:var(--wood);border-radius:2px;margin:2px 14px 2px 10px;min-height:2.4em}
+.kbar{display:inline-block;width:3px;align-self:stretch;background:var(--wood);border-radius:2px;margin:2px 3px;min-height:2.4em}
 body.play .kbar{min-height:calc(2.6em*var(--z,1.3))}
 .ln.sec{background:none;border:0;padding:10px 2px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .ln.sec h3{margin:0;flex:1;font-size:19px;color:#fff;background:var(--sea);display:inline-block;flex:none;padding:3px 14px;border-radius:999px}
@@ -311,7 +311,7 @@ body.play .pctl{display:flex}
 <p class="addlab">① 下の「かし」に歌詞を書く　② コードがかわる文字のところで、下のコードボタンをおす<br>→ 上の「コード」の段の、その文字の真上にコードが入るよ</p>
 <div class="ichips" aria-label="コードボタン"></div>
 <div class="two">
-<label for="cmpL">コード</label><input id="cmpC" class="mono cl" readonly inputmode="none" tabindex="-1" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="コードの段">
+<label for="cmpC">コード</label><input id="cmpC" class="mono cl" inputmode="none" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="コードの段">
 <label for="cmpL">かし</label><input id="cmpL" class="mono" lang="ja" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="かしの段" placeholder="ここに歌詞を書いてね">
 </div>
 <div class="row l"><button class="btn pri" id="cmpAdd">この行を入れる ⏎</button><button class="btn" id="addBlank">空の行を入れる</button></div>
@@ -496,7 +496,7 @@ function render(){
       const on=sel&&sel.l===li&&sel.i===i;
       cells+=`<button class="c${ch===undefined?" ph":""}${i>lastM?" tail":""}${sp?" sp":""}${cd?" hc":""}${on?" on":""}" data-l="${li}" data-i="${i}" aria-label="${esc(ch||"空き")}${cd?" コード "+esc(cd):""}"><b>${esc(cd||"")}</b><span>${ch===undefined?"・":esc(ch)}</span></button>`;
     }
-    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<div class="ichips" aria-label="コードボタン"></div><div class="two ed"><label for="lnEdit">コード</label><input id="lnChord" class="mono cl" readonly inputmode="none" tabindex="-1" value="${esc(toTwo(l).c)}" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="lnEdit">かし</label><input id="lnEdit" class="mono" lang="ja" value="${esc(l.t)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="cphint">かしの文字のところで コードボタンをおすと、真上に入るよ。コードの段は 直接書いてもOK</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
+    return`<div class="ln${li===nowIdx?" now":""}" data-ln="${li}"><div class="cells">${cells}</div>${editLine===li?`<div class="ichips" aria-label="コードボタン"></div><div class="two ed"><label for="lnChord">コード</label><input id="lnChord" class="mono cl" inputmode="none" value="${esc(toTwo(l).c)}" autocomplete="off" autocapitalize="off" spellcheck="false"><label for="lnEdit">かし</label><input id="lnEdit" class="mono" lang="ja" value="${esc(l.t)}" autocomplete="off" autocapitalize="off" spellcheck="false"></div><p class="cphint">かしの文字のところで コードボタンをおすと、真上に入るよ。コードの段は 直接書いてもOK</p>`:""}<div class="lact">${l.s!=null?`<button class="tm" data-a="tm" data-l="${li}" aria-label="動画のこの場所から再生">▶ ${fmt(l.s)}</button>`:""}<button data-a="rec" data-l="${li}" aria-label="今の動画の時間をこの行にきろく">⏱${l.s!=null?"":" 時間をきろく"}</button><button data-a="edit" data-l="${li}">${editLine===li?"OK":"なおす"}</button><button data-a="up" data-l="${li}" aria-label="上へ">↑</button><button data-a="down" data-l="${li}" aria-label="下へ">↓</button><button data-a="ins" data-l="${li}" aria-label="下に行を入れる">＋</button><button data-a="del" data-l="${li}" aria-label="行をけす">✕</button></div></div>`;
   }).join("");
   if(editLine>=0){const e=$("lnEdit")||$("secEdit");if(e){e.focus();e.setSelectionRange(e.value.length,e.value.length)}}
   renderPal();$("undoBtn").disabled=!hist.length;
@@ -505,7 +505,7 @@ function render(){
 function renderPal(){
   const extra=[...new Set(MYCH.concat(usedChords(),chosen?[chosen]:[]))].filter(c=>!PAL.includes(c)&&c!=="|");
   $("chips").innerHTML=PAL.concat(extra).map(c=>`<button class="chip${c===chosen?" cur":""}" data-c="${esc(c)}">${esc(c)}</button>`).join("")+"";$("eraseBtn").classList.toggle("cur",chosen==="");$("barBtn").classList.toggle("cur",chosen==="|");
-  const ih=PAL.concat(extra).map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button type="button" class="ib" data-x="1" aria-label="コードをけす">⌫ けす</button><button type="button" class="ib" data-c="|" aria-label="区切りの線">｜区切り</button><button type="button" class="io" data-o="1">＋ ほか</button>`;
+  const ih=PAL.concat(extra).map(c=>`<button type="button" data-c="${esc(c)}">${esc(c)}</button>`).join("")+`<button type="button" class="ib" data-x="1" aria-label="コードをけす">⌫ けす</button><button type="button" class="ib" data-c="|" aria-label="区切りの線">｜区切り</button><button type="button" class="ib" data-sp="1" aria-label="スペース">␣ スペース</button><button type="button" class="io" data-o="1">＋ ほか</button>`;
   document.querySelectorAll(".ichips").forEach(e=>{if(e.innerHTML!==ih)e.innerHTML=ih});
   $("dia").innerHTML=chosen==="|"?`<div style="font-weight:800;font-size:30px">｜</div>`:chosen?diagram(chosen,40)+`<div style="font-weight:800">${esc(chosen)}</div>`:"";
   $("hint").textContent=edActive()?"書いているところに コードが入るよ":chosen==="|"?"区切りの線：文字をタップすると、その文字の前に線が入るよ（もう一度でけせる）":chosen?`「${chosen}」をえらんでいるよ。文字をタップでおける・もう一度でけせる`:"けしゴム：けしたいコードの文字をタップしてね";
@@ -971,23 +971,18 @@ document.addEventListener("pointerdown",e=>{const b=e.target.closest(".ichips bu
 document.addEventListener("click",e=>{
   const b=e.target.closest(".ichips button");if(!b)return;
   const ed=edActive()||(lastEd&&$(lastEd));
-  if(b.dataset.x){if(!ed||!PAIR[ed.id]){toast("先に かしの段をタップしてね");return}delChordAt(ed);return}
+  if(b.dataset.sp||b.dataset.x){if(!ed){toast("先に コードの段か かしの段をタップしてね");return}typeKey(ed,b.dataset.sp?" ":"");return}
   if(b.dataset.o){cSheetFromEd=!!ed;if(ed)ed.dataset.sel=ed.selectionStart??ed.value.length;openChord("");return}
   if(!ed){toast("先に かしの段をタップしてね");return}
   choose(b.dataset.c);chordInto(ed,b.dataset.c);
 });
-// chord row is buttons-only (no keyboard): tapping it moves the cursor in the lyrics row
-const RPAIR={cmpC:"cmpL",lnChord:"lnEdit"};
-document.addEventListener("pointerdown",e=>{const id=e.target&&e.target.id;if(!RPAIR[id])return;e.preventDefault();
-  const ci=e.target,ly=$(RPAIR[id]),cs=getComputedStyle(ci),r=ci.getBoundingClientRect(),hw=parseFloat(cs.fontSize)/2;
-  const col=Math.max(0,Math.floor((e.clientX-r.left-parseFloat(cs.paddingLeft)-parseFloat(cs.borderLeftWidth)+ci.scrollLeft)/hw));
-  const k=Math.min([...ly.value].length,idxAt(ly.value,col)),pos=[...ly.value].slice(0,k).join("").length;ly.focus();ly.setSelectionRange(pos,pos);syncScroll(ly,ci)},true);
-function delChordAt(ly){
-  const ci=$(PAIR[ly.id]);const k=[...ly.value.slice(0,ly.selectionStart??ly.value.length)].length;const col=colOf(ly.value,k);
-  let v=normCL(ci.value);const toks=[];let m;const re=/\|+|[^\s|]+/g;while((m=re.exec(v)))toks.push({s:m.index,e:m.index+m[0].length});
-  let t=toks.find(x=>x.s<=col+1&&col<x.e)||toks.filter(x=>x.s<=col+1).pop();
-  if(!t){toast("ここには けすコードがないよ");ly.focus();return}
-  ci.value=v.slice(0,t.s)+" ".repeat(t.e-t.s)+v.slice(t.e);flash(ci);ly.focus();
+// space / backspace buttons (work like the keyboard keys, at the cursor)
+function typeKey(ed,ch){
+  let a=ed.selectionStart??ed.value.length,z=ed.selectionEnd??a;
+  if(!ch&&a===z){if(a===0){ed.focus();return}a=a-(/[\uDC00-\uDFFF]/.test(ed.value[a-1]||"")?2:1)}
+  if(ch===" "&&PAIR[ed.id])ch="　";
+  ed.value=ed.value.slice(0,a)+ch+ed.value.slice(z);const q=a+ch.length;ed.focus();ed.setSelectionRange(q,q);
+  ed.dispatchEvent(new Event("input",{bubbles:true}));
 }
 function keepVisible(){
   const ed=edActive();if(!ed)return;const box=ed.closest(".comp")||ed.closest(".ln");if(!box)return;
