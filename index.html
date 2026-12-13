@@ -168,7 +168,8 @@ body.play .kbar{min-height:calc(2.6em*var(--z,1.3))}
 body.play .ln.sec h3{font-size:calc(17px*var(--z,1.3))}
 .ln.sec .lact{margin:0 0 0 auto}
 .ln.sec input{font-size:18px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;width:9em}
-.secs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}
+body.typing .secs{display:none}
+.secs{margin-top:12px!important;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:2px 0 10px}
 .secs b{font-size:14px;color:var(--soft)}
 .secs button{min-height:40px;padding:0 12px;border-radius:999px;border:2px solid var(--sea);background:var(--card);color:var(--sea);font-weight:800;font-size:15px}
 .secs button:active{background:var(--sea);color:#fff}
@@ -308,13 +309,13 @@ body.play .pctl{display:flex}
 <div class="add">
 <div class="comp">
 <p class="addlab">① 下の「かし」に歌詞を書く　② コードがかわる文字のところで、下のコードボタンをおす<br>→ 上の「コード」の段の、その文字の真上にコードが入るよ</p>
-<div class="secs" id="secs"><b>見出し：</b><button type="button" data-h="イントロ">イントロ</button><button type="button" data-h="Aメロ">Aメロ</button><button type="button" data-h="Bメロ">Bメロ</button><button type="button" data-h="サビ">サビ</button><button type="button" data-h="間奏">間奏</button><button type="button" data-h="Cメロ">Cメロ</button><button type="button" data-h="エンディング">エンディング</button><button type="button" data-h="">＋ ほか</button></div>
 <div class="ichips" aria-label="コードボタン"></div>
 <div class="two">
 <label for="cmpC">コード</label><input id="cmpC" class="mono cl" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="コードの段">
 <label for="cmpL">かし</label><input id="cmpL" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="かしの段" placeholder="ここに歌詞を書いてね">
 </div>
 <div class="row l"><button class="btn pri" id="cmpAdd">この行を入れる ⏎</button><button class="btn" id="addBlank">空の行を入れる</button></div>
+<div class="secs" id="secs"><b>見出し：</b><button type="button" data-h="イントロ">イントロ</button><button type="button" data-h="Aメロ">Aメロ</button><button type="button" data-h="Bメロ">Bメロ</button><button type="button" data-h="サビ">サビ</button><button type="button" data-h="間奏">間奏</button><button type="button" data-h="Cメロ">Cメロ</button><button type="button" data-h="エンディング">エンディング</button><button type="button" data-h="">＋ ほか</button></div>
 </div>
 <details class="bulkbox"><summary>まとめて書く・はりつける</summary>
 <p class="addlab">上にコード・下にかし の2行セットで、何行でも書けるよ。[C]あおい… の書き方でもOK。「|」は区切りの線、【Aメロ】や「サビ」だけの行は見出しになるよ。</p>
